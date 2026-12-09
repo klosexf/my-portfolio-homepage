@@ -30,17 +30,12 @@
   hallway.cards.forEach(({ card }) => {
     card.querySelector('.artwork-caption small').classList.add('artwork-demo-status');
   });
-  const music = new GalleryMusic({ hallway, audio: $('#gallery-music'), panel: $('#music-controls'),
-    toggle: $('#music-toggle'), detailToggle: $('#detail-music-toggle'),
-    floor: $('#music-floor-glow'), rail: $('#music-horizon'),
-    environment: $('#music-environment'), wallMask: $('#music-wall-mask'), backdrop: $('#music-wall-glow') });
   const previews = new GalleryCardPreviews({ hallway, onStep: updateStep });
   new ResizeObserver(() => previews.fit()).observe(media);
   detail.addEventListener('scroll', () => previews.fit(), { passive: true });
 
   async function enterGallery() {
     if (entered || preparingEntry) return;
-    music.beginEntry();
     preparingEntry = true;
     const generation = ++entryGeneration;
     const enterButton = $('#enter-gallery');
@@ -59,13 +54,11 @@
     gallery.inert = false;
     $('#entrance').inert = true;
     document.body.dataset.scene = 'gallery';
-    music.commitEntry();
     setView('wall');
     hallway.enter();
   }
 
   function entrance() {
-    music.leave();
     ++entryGeneration;
     preparingEntry = false;
     $('#enter-gallery').removeAttribute('aria-busy');

@@ -27,11 +27,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: 检查展厅交互与音乐
+      - name: 检查展厅交互
         run: |
           node tests/gallery/check-motion.cjs
           node tests/gallery/check-upgrade-lifecycle.cjs
-          node tests/gallery/check-music-lifecycle.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

@@ -1,8 +1,6 @@
 /* Product-colored room light stays behind the frames. */
 #gallery {
   --preview-brand-rgb: 184, 159, 233;
-  --music-drive: 0;
-  --music-beat: 0;
 }
 
 [data-product="repaste"] { --artwork-rgb: 184, 159, 233; }
@@ -32,36 +30,6 @@
     rgba(var(--artwork-rgb), .10) 27%,
     rgba(var(--artwork-rgb), .04) 49%,
     rgba(var(--artwork-rgb), 0) 72%);
-}
-
-/* Product changes fade on the outer planes. Audio attack/release is shaped
-   once in the controller, so the inner planes need no extra CSS easing. */
-.preview-wall-wash::before,
-.preview-floor-wash::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: var(--music-drive);
-  transform: scale(calc(1 + var(--music-beat) * .025));
-  transition: none;
-  will-change: opacity, transform;
-}
-
-.preview-wall-wash::before {
-  background: radial-gradient(ellipse at 50% 44%,
-    rgba(var(--artwork-rgb), .65) 0%,
-    rgba(var(--artwork-rgb), .38) 27%,
-    rgba(var(--artwork-rgb), .13) 49%,
-    rgba(var(--artwork-rgb), 0) 73%);
-}
-
-.preview-floor-wash::before {
-  transform-origin: 50% 0;
-  background: radial-gradient(ellipse at 50% 0,
-    rgba(var(--artwork-rgb), .85),
-    rgba(var(--artwork-rgb), .38) 28%,
-    rgba(var(--artwork-rgb), .12) 48%,
-    rgba(var(--artwork-rgb), 0) 75%);
 }
 
 .preview-floor-wash {
@@ -155,30 +123,6 @@
   border-color: rgba(var(--artwork-rgb), .65);
 }
 
-/* All room lights share one audio envelope and the selected product's color.
-   The existing artwork cutout mask keeps the product interface unaffected. */
-.gallery .music-environment { opacity: 1; }
-.gallery .music-floor-glow,
-.gallery .music-horizon,
-.gallery .music-wall-glow { transition: none; }
-.gallery .music-wall-glow {
-  background: radial-gradient(ellipse at 4% 48%, rgba(var(--preview-brand-rgb), .55), transparent 53%),
-    radial-gradient(ellipse at 96% 35%, rgba(var(--preview-brand-rgb), .42), transparent 50%);
-}
-.gallery .music-floor-glow {
-  mask-image: linear-gradient(transparent, #000 24%, #000 72%, transparent);
-  background: radial-gradient(ellipse at 50% 0%, rgba(var(--preview-brand-rgb), .95),
-    rgba(var(--preview-brand-rgb), .55) 24%, rgba(var(--preview-brand-rgb), .18) 52%, transparent 80%);
-}
-.gallery .music-floor-glow::after {
-  background: repeating-radial-gradient(ellipse at 50% -35%, transparent 0 17px,
-    rgba(var(--preview-brand-rgb), .5) 18px, transparent 20px 33px);
-}
-.gallery .music-horizon {
-  background: linear-gradient(90deg, transparent, rgba(var(--preview-brand-rgb), .4) 22%,
-    rgba(var(--preview-brand-rgb), 1) 50%, rgba(var(--preview-brand-rgb), .4) 78%, transparent);
-}
-
 @media (max-width: 700px) {
   .preview-wall-wash { width: calc(var(--work-width) * 1.8); }
   .gallery[data-view="wall"] .preview-wall-wash.is-active { opacity: .8; }
@@ -186,8 +130,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .preview-wall-wash::before,
-  .preview-floor-wash::before { display: none; }
   .preview-wall-wash,
   .preview-floor-wash,
   .artwork .artwork-frame { transition: none; }

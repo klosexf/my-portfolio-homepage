@@ -17,16 +17,14 @@
   <link rel="stylesheet" href="portfolio-demos/gallery/artwork-navigation.css?v=4fe28f2dc1">
   <link rel="stylesheet" href="portfolio-demos/gallery/gallery-upgrades.css?v=3433ddfbf8">
   <link rel="stylesheet" href="portfolio-demos/gallery/exhibition-polish.css?v=5ba1741206">
-  <link rel="stylesheet" href="portfolio-demos/gallery/gallery-music.css?v=9996dbd92e">
   <script src="portfolio-demos/gallery/products.js?v=ef25132d86" defer></script>
   <script src="portfolio-demos/gallery/hallway.js?v=7084f9b9be" defer></script>
   <script src="portfolio-demos/gallery/demo-guide.js?v=ca83d199f1" defer></script>
   <script src="portfolio-demos/gallery/card-previews.js?v=a9190f742a" defer></script>
-  <script src="portfolio-demos/gallery/gallery-music.js?v=b5e18ed2ab" defer></script>
-  <script src="portfolio-demos/gallery/app.js?v=6c0c820ce6" defer></script>
+  <script src="portfolio-demos/gallery/app.js?v=3643f534ab" defer></script>
   <script src="portfolio-demos/gallery/exhibit-labels.js?v=64f468369d" defer></script>
   <link rel="stylesheet" href="portfolio-demos/gallery/navigation.css?v=00842bc4e7">
-  <link rel="stylesheet" href="portfolio-demos/gallery/lighting.css?v=b0b247dacd">
+  <link rel="stylesheet" href="portfolio-demos/gallery/lighting.css?v=a05ac41c9a">
   <script src="portfolio-demos/gallery/lighting.js?v=267e60f193" defer></script>
 </head>
 <body data-scene="entrance">
@@ -38,14 +36,6 @@
 
   <main>
     <section class="gallery" id="gallery" aria-label="产品作品展厅" inert>
-      <div class="music-environment" id="music-environment" aria-hidden="true">
-        <div class="music-wall-mask" id="music-wall-mask"><div class="music-wall-glow" id="music-wall-glow"></div></div>
-        <div class="music-floor-glow" id="music-floor-glow"></div>
-        <div class="music-horizon" id="music-horizon"></div>
-      </div>
-      <div class="music-controls" id="music-controls" role="group" aria-label="背景音乐">
-        <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="开启背景音乐"><span class="music-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-button-label">音乐 开</span></button>
-      </div>
       <div class="gallery-viewport" id="gallery-viewport" tabindex="0" role="region" aria-roledescription="轮播" aria-label="横向作品展墙，滚轮或向左拖动浏览，也可使用左右方向键">
         <div class="gallery-plane" id="gallery-plane"></div>
       </div>
@@ -90,10 +80,9 @@
   </dialog>
 
   <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-title">
-    <header class="dialog-bar"><button class="text-close" id="close-product">← 返回展厅</button><span id="product-position">01 / 06</span><div class="product-step"><button class="detail-music-button" id="detail-music-toggle" type="button" aria-label="关闭背景音乐" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 6 5 8H2v4h3l3 2V6Zm4 1a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="music-button-label">音乐 开</span></button><button id="previous-product" aria-label="上一个产品">←</button><button id="next-product" aria-label="下一个产品">→</button></div></header>
+    <header class="dialog-bar"><button class="text-close" id="close-product">← 返回展厅</button><span id="product-position">01 / 06</span><div class="product-step"><button id="previous-product" aria-label="上一个产品">←</button><button id="next-product" aria-label="下一个产品">→</button></div></header>
     <div class="product-layout"><section class="product-media"><div class="media-stage" id="media-stage"></div><div class="media-caption"><span id="media-label" hidden>产品演示</span><button id="play-demo" type="button">从头播放 ↻</button></div><nav class="demo-chapters" id="demo-chapters" aria-label="选择演示步骤"></nav><p class="demo-step-description" id="demo-step-description"></p></section><section class="product-information"><p class="eyebrow" id="product-category"></p><div class="product-brand"><img id="product-icon" alt="" width="44" height="44"><h2 id="product-title"></h2></div><h3 id="product-headline"></h3><p class="product-description" id="product-description"></p><ul id="product-facts"></ul><a class="product-link" id="product-link" target="_blank" rel="noopener">打开产品页面 <span class="product-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><p class="product-note">为每天都会遇到的小事而做。</p></section></div>
   </dialog>
-  <audio id="gallery-music" src="portfolio-demos/gallery/assets/amnesia.mp3" preload="metadata" loop></audio>
   <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
   <noscript><div class="noscript-note">作品展厅需要 JavaScript。你也可以直接查看：<a href="landing-repaste.html">Repaste</a> · <a href="index-readless.html">Readless</a> · <a href="index%20mindmap.html">MindMap AI</a> · <a href="https://www.uipicks.top/">UIpicks</a> · <a href="index-notion.html">WidgetToDo</a> · <a href="products/timeglow/index.html">Timeglow</a></div></noscript>
 </body>
