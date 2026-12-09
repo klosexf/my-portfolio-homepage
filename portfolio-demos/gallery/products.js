@@ -44,6 +44,28 @@ const productCatalog = {
     "href": "index-notion.html",
     "background": "#efece5"
   },
+  "uipicks": {
+    "name": "UIpicks",
+    "summary": "查找 UI 网站、组件与动效的设计资源导航",
+    "tagline": "好设计，从好参考开始",
+    "featured": false,
+    "category": "Web · UI 设计资源导航",
+    "headline": "找设计参考，\n从这里开始。",
+    "description": "把分散的 UI 灵感网站、组件与动效资源收在一处。按分类搜索，或用布局与风格找到具体案例，把中意的参考留在手边。",
+    "facts": [
+      "按分类、关键词与资源能力筛选",
+      "按布局与风格找案例，预览并收藏"
+    ],
+    "image": "portfolio-demos/homepage/assets/uipicks-poster.svg",
+    "imageAlt": "UIpicks 资源分类与真实页面案例的界面演示",
+    "imageWidth": 1120,
+    "imageHeight": 630,
+    "icon": "portfolio-demos/homepage/assets/uipicks-mark.svg",
+    "demo": "portfolio-demos/embed-uipicks.html",
+    "demoNote": "精选内容交互演示 · 可手动筛选、预览与收藏",
+    "href": "https://www.uipicks.top/",
+    "background": "#f0efed"
+  },
   "timeglow": {
     "name": "Timeglow",
     "summary": "自动记录 Mac 应用与网站用时，在屏幕边缘看见每日进度",
@@ -108,27 +130,5 @@ const productCatalog = {
     "demoNote": "跟随演示，体验从输入到整理导图的完整流程",
     "href": "index%20mindmap.html",
     "background": "#f8f1e5"
-  },
-  "uipicks": {
-    "name": "UIpicks",
-    "summary": "查找 UI 网站、组件与动效的设计资源导航",
-    "tagline": "好设计，从好参考开始",
-    "featured": false,
-    "category": "Web · UI 设计资源导航",
-    "headline": "找设计参考，\n从这里开始。",
-    "description": "把分散的 UI 灵感网站、组件与动效资源收在一处。按分类搜索，或用布局与风格找到具体案例，把中意的参考留在手边。",
-    "facts": [
-      "按分类、关键词与资源能力筛选",
-      "按布局与风格找案例，预览并收藏"
-    ],
-    "image": "portfolio-demos/homepage/assets/uipicks-poster.svg",
-    "imageAlt": "UIpicks 资源分类与真实页面案例的界面演示",
-    "imageWidth": 1120,
-    "imageHeight": 630,
-    "icon": "portfolio-demos/homepage/assets/uipicks-mark.svg",
-    "demo": "portfolio-demos/embed-uipicks.html",
-    "demoNote": "精选内容交互演示 · 可手动筛选、预览与收藏",
-    "href": "https://www.uipicks.top/",
-    "background": "#f0efed"
   }
 };
