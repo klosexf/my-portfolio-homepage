@@ -277,6 +277,7 @@ export function installPerformances(catalog, open, canMove) {
   for (const [i, info] of plates.entries()) {
     const panel = panels[i],
       item = catalog[info.key]
+    const isPicks = info.key === 'uipicks'
     const href = new URL(
       item.href,
       new URL('../../', document.documentElement.dataset.source || document.baseURI),
@@ -289,7 +290,7 @@ export function installPerformances(catalog, open, canMove) {
         <h2 id="work-${i}">${info.title}</h2>
         <p class="maxim">${info.heading}</p>
         <p class="notes">${info.detail}</p>
-        <a class="visit" href="${href}" target="_blank" rel="noopener">产品详情<svg><use href="#up-right"/></svg></a>
+        ${isPicks ? '' : `<a class="visit" href="${href}" target="_blank" rel="noopener">产品详情<svg><use href="#up-right"/></svg></a>`}
       </div>
       <div class="specimen">
         <div class="live" inert></div>
@@ -297,7 +298,7 @@ export function installPerformances(catalog, open, canMove) {
           <button class="playback circle" aria-label="暂停演示"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
           <button class="restart" title="重新演示" aria-label="重新演示"><svg><use href="#redo"/></svg></button>
           <span></span>
-          ${info.key === 'uipicks'
+          ${isPicks
             ? `<a class="enlarge" href="${href}" target="_blank" rel="noopener" aria-label="体验官网（在新标签页打开 UIpicks）">体验官网<svg><use href="#up-right"/></svg></a>`
             : `<button class="enlarge" aria-label="放大查看 ${item.name} 演示">放大演示<svg><use href="#expand"/></svg></button>`}
         </div>
@@ -355,8 +356,7 @@ export function installPerformances(catalog, open, canMove) {
       enlarge.onclick=()=>open(Object.keys(catalog).indexOf(info.key))
       continue
     }
-    if (i === 0) {
-      panel.querySelector('.visit').firstChild.textContent = '访问官网'
+    if (isPicks) {
       picks = installPicks(panel, canMove, href)
       continue
     }
