@@ -20,10 +20,10 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: 检查首页资源与旧入口同步
-        run: python3 scripts/sync-homepage.py --check
-      - name: 检查展厅资源完整性
-        run: python3 scripts/check-gallery-assets.py
+      - name: 生成并检查公开站点
+        run: |
+          python3 scripts/sync-homepage.py --check --publish-dir "$RUNNER_TEMP/site"
+          python3 scripts/check-gallery-assets.py "$RUNNER_TEMP/site"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,8 +31,15 @@ jobs:
         run: |
           node tests/gallery/check-motion.cjs
           node tests/gallery/check-upgrade-lifecycle.cjs
+      - name: 检查日常发明室的构建、转场与人物动效
+        working-directory: portfolio-demos/atelier-preview
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          git diff --exit-code --quiet -- atelier.js
+          for check in scripts/check-*.mjs; do node "$check"; done
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/site
       - uses: actions/deploy-pages@v4
         id: deployment

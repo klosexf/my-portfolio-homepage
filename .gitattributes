@@ -1,0 +1,4 @@
+# esbuild outputs contain third-party shader strings and license formatting.
+portfolio-demos/atelier-preview/atelier.js -diff linguist-generated=true
+portfolio-demos/atelier-preview/atelier.js.LEGAL.txt whitespace=-blank-at-eol linguist-generated=true
+portfolio-demos/atelier-preview/src/geometry/*.bin binary

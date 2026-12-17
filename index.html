@@ -1,89 +1,241 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="独立开发者 Xiaofeng 的产品作品集：Repaste、WidgetToDo、UIpicks、Timeglow、Readless、MindMap AI。让日常顺手一点。">
-  <meta property="og:title" content="Xiaofeng — 独立开发者 · 产品作品集">
-  <meta property="og:description" content="Repaste · WidgetToDo · UIpicks · Timeglow · Readless · MindMap AI，让日常顺手一点。">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102c32">
+  <meta name="description" content="画里的人用上 Mac，会遇到什么麻烦？在 Xiaofeng 的日常发明室，体验六款为日常小事而做的工具。">
+  <meta property="og:title" content="Everyday Inventions · Xiaofeng 的日常发明室">
+  <meta property="og:description" content="画里的人用上 Mac，会遇到什么麻烦？在 Xiaofeng 的日常发明室，体验六款为日常小事而做的工具。">
   <meta property="og:type" content="website">
-  <title>Xiaofeng — 独立开发者 · 产品作品集</title>
-  <link rel="icon" href="icon_512x512.png">
-  <link rel="preload" href="portfolio-demos/homepage/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio-demos/gallery/style.css?v=317e2e2053">
-  <link rel="stylesheet" href="portfolio-demos/gallery/hallway.css?v=748bf92864">
-  <link rel="stylesheet" href="portfolio-demos/gallery/artwork-navigation.css?v=4fe28f2dc1">
-  <link rel="stylesheet" href="portfolio-demos/gallery/gallery-upgrades.css?v=3433ddfbf8">
-  <link rel="stylesheet" href="portfolio-demos/gallery/exhibition-polish.css?v=5ba1741206">
-  <script src="portfolio-demos/gallery/products.js?v=c589d07813" defer></script>
-  <script src="portfolio-demos/gallery/hallway.js?v=7084f9b9be" defer></script>
-  <script src="portfolio-demos/gallery/demo-guide.js?v=ca83d199f1" defer></script>
-  <script src="portfolio-demos/gallery/card-previews.js?v=a9190f742a" defer></script>
-  <script src="portfolio-demos/gallery/app.js?v=3643f534ab" defer></script>
-  <script src="portfolio-demos/gallery/exhibit-labels.js?v=64f468369d" defer></script>
-  <link rel="stylesheet" href="portfolio-demos/gallery/navigation.css?v=00842bc4e7">
-  <link rel="stylesheet" href="portfolio-demos/gallery/lighting.css?v=a05ac41c9a">
-  <script src="portfolio-demos/gallery/lighting.js?v=267e60f193" defer></script>
+  <title>Everyday Inventions · Xiaofeng 的日常发明室</title>
+  <link rel="icon" href="portfolio-demos/atelier-preview/art/sun.svg">
+  <link rel="preload" href="portfolio-demos/atelier-preview/art/handoff.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="portfolio-demos/atelier-preview/art/inventor.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="portfolio-demos/atelier-preview/art/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="portfolio-demos/atelier-preview/art/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="portfolio-demos/atelier-preview/style.css?v=1e0d388679">
+  <script defer src="portfolio-demos/gallery/products.js?v=c589d07813"></script>
+  <script defer src="portfolio-demos/atelier-preview/atelier.js?v=22316864f3"></script>
+  <script>document.documentElement.dataset.source = new URL('portfolio-demos/atelier-preview/', document.baseURI).href</script>
 </head>
-<body data-scene="entrance">
-  <a class="skip-link" href="#enter-gallery">进入作品展厅</a>
-  <header class="navigation-bar">
-    <a class="wordmark" href="#entrance" aria-label="Xiaofeng，回到入口">xiaofeng<span>.</span></a>
-    <button class="menu-button" id="open-menu" aria-label="打开导航菜单" aria-haspopup="dialog"><span></span><span></span></button>
-  </header>
-
-  <main>
-    <section class="gallery" id="gallery" aria-label="产品作品展厅" inert>
-      <div class="gallery-viewport" id="gallery-viewport" tabindex="0" role="region" aria-roledescription="轮播" aria-label="横向作品展墙，滚轮或向左拖动浏览，也可使用左右方向键">
-        <div class="gallery-plane" id="gallery-plane"></div>
+<body class="at-cover">
+<div hidden aria-hidden="true" id="print-atlases">
+  <img src="portfolio-demos/atelier-preview/art/craft.jpg" alt="" decoding="async">
+  <img src="portfolio-demos/atelier-preview/art/elements.jpg" alt="" decoding="async">
+  <img src="portfolio-demos/atelier-preview/art/memory.jpg" alt="" decoding="async">
+  <img src="portfolio-demos/atelier-preview/art/light.jpg" alt="" decoding="async">
+</div>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16m0-16L4 20"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></symbol>
+    <symbol id="redo" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="spark" viewBox="0 0 48 48"><path fill="currentColor" stroke="none" d="M24 0C26 19 29 22 48 24 29 26 26 29 24 48 22 29 19 26 0 24 19 22 22 19 24 0Z"/></symbol>
+    <symbol id="grid" viewBox="0 0 22 22"><path d="M2 2h7v7H2zm11 0h7v7h-7zM2 13h7v7H2zm11 0h7v7h-7z"/></symbol>
+  </defs>
+</svg>
+<div class="stage" aria-hidden="true">
+  <div class="pictures"><img src="portfolio-demos/atelier-preview/art/inventor.jpg" alt="" fetchpriority="high"><img src="portfolio-demos/atelier-preview/art/archivist.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/coder.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/hours.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/proofs.jpg" alt="左侧女士听看展邀请，右侧女士戴着 Apple Vision Pro 抬手寻找画廊入口，桌上有智能音箱与耳机盒"><img src="portfolio-demos/atelier-preview/art/council.jpg" alt="宫廷里，众人一起查看水边画廊的三道拱门"></div>
+  <div class="tables"><img src="portfolio-demos/atelier-preview/art/music.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/atlas.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/keyboard.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/workshop.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/vellum.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/damask.jpg" alt=""></div>
+  <div class="front-art">
+    <img data-plate src="portfolio-demos/atelier-preview/art/valley.jpg" alt="">
+    <img data-plate src="portfolio-demos/atelier-preview/art/overture.jpg" alt="" hidden>
+    <img data-plate src="portfolio-demos/atelier-preview/art/velvet.jpg" alt="" hidden>
+    <img src="portfolio-demos/atelier-preview/art/handoff.jpg" alt="" fetchpriority="high">
+  </div>
+  <img hidden id="loggia" src="portfolio-demos/atelier-preview/art/loggia.jpg" alt="">
+  <img hidden id="brocade" src="portfolio-demos/atelier-preview/art/brocade.jpg" alt="">
+  <img hidden id="lining" src="portfolio-demos/atelier-preview/art/lining.jpg" alt="">
+  <canvas id="paint"></canvas>
+  <div class="shade"></div>
+</div>
+<header class="mast">
+  <button class="brand" data-go="-1" aria-label="Xiaofeng，回到序章"><span class="sun"></span><span class="owner">Xiaofeng</span></button>
+  <div class="work-title" hidden aria-hidden="true"><b></b><span></span></div>
+  <nav aria-label="主导航">
+    <button class="text-button about" data-panel="about">关于我<svg><use href="#up-right"/></svg></button>
+    <button class="text-button" aria-label="作品目录" data-panel="index"><svg class="grid-icon"><use href="#grid"/></svg><span class="index-label"><span>作品</span>目录</span><sup>06</sup></button>
+  </nav>
+</header>
+<main id="tour">
+  <section class="front" aria-label="日常发明室序章">
+    <div class="front-frame">
+      <h2 lang="en">The<br>Digital<br>Atelier<span class="folio-name" lang="zh-CN">日常发明室</span></h2>
+      <div class="front-lower">
+        <p><span>画里的人，用上了我做的六款工具。</span></p>
+        <nav aria-label="按作品进入">
+          <button data-go="0"><span>UIpicks</span><i>I</i></button>
+          <button data-go="2"><span>Repaste</span><i>II</i></button>
+          <button data-go="4"><span>WidgetToDo</span><i>III</i></button>
+          <button data-go="6"><span>Timeglow</span><i>IV</i></button>
+          <button data-go="8"><span>Readless</span><i>V</i></button>
+          <button data-go="10"><span>MindMap AI</span><i>VI</i></button>
+        </nav>
       </div>
-      <div class="overview-heading"><p>THE COLLECTION / 06</p><h2>六款作品，都在这里。</h2><span>点击一件作品，看看它如何工作</span></div>
-      <div class="gallery-bottom">
-        <p class="gallery-hint" id="gallery-hint">滚动或向左拖动</p>
-        <div class="view-controls preview-dock" role="group" aria-label="作品导航">
-          <button class="hallway-arrow" id="hallway-previous" aria-label="浏览上一个作品">←</button>
-          <nav id="hallway-pagination" aria-label="跳转到指定作品"></nav>
-          <button class="hallway-arrow" id="hallway-next" aria-label="浏览下一个作品">→</button>
-          <span class="dock-divider" aria-hidden="true"></span>
-          <p class="dock-position" aria-label="当前作品"><span id="hallway-current">01</span><span class="dock-total"> / 06</span></p>
-          <span class="overview-dock-label">全部作品 <span>06</span></span>
-          <button class="overview-toggle" id="overview-toggle" type="button" aria-pressed="false" aria-controls="gallery-viewport"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx=".8"/><rect x="12" y="3" width="5" height="5" rx=".8"/><rect x="3" y="12" width="5" height="5" rx=".8"/><rect x="12" y="12" width="5" height="5" rx=".8"/></svg><span>全部作品</span></button>
+    </div>
+    <button class="live-print" hidden aria-label="轻触相纸，放飞画里的燕子" title="让照片动起来"></button>
+    <button data-go="0" class="enter-studio scroll-cue" aria-label="下滑进入，或点击进入第一幕">
+      <span>下滑进入</span>
+      <svg class="scroll-arrows" viewBox="0 0 26 22" aria-hidden="true"><path d="m3 3 10 7 10-7"/><path d="m3 11 10 7 10-7"/></svg>
+    </button>
+  </section>
+  <div class="scenes">
+    <section class="scene prologue" aria-labelledby="edition">
+      <div class="copy">
+        <div class="tag"><b></b>作品 01<span>/</span><span>UI 设计参考库</span></div>
+        <h1 id="edition" lang="en">UI<em>picks</em></h1>
+        <div class="motto">翻遍了整座画廊，<br>只想看看别人怎么设计按钮。</div>
+      </div>
+    </section>
+    <section class="scene plate" aria-labelledby="work-0" inert></section>
+    <section class="scene repaste" aria-labelledby="repaste-title" inert>
+      <div class="copy">
+        <div class="tag"><b></b>作品 02<span>/</span>Mac 剪贴板历史</div>
+        <h2 id="repaste-title">Re<em>paste</em></h2>
+        <p>他算得出下次月食，<br>却找不回刚复制的地址。</p>
+        <div class="actions">
+          <button class="primary" data-go="3"><svg><use href="#play"/></svg>看他找回地址</button>
+          <a class="visit" href="landing-repaste.html" target="_blank" rel="noopener">产品详情<svg><use href="#up-right"/></svg></a>
         </div>
       </div>
     </section>
-
-    <section class="entrance" id="entrance" aria-labelledby="entrance-title">
-      <h1 class="sr-only" id="entrance-title">让日常，顺手一点。</h1>
-      <div class="door door-left" aria-hidden="true"><div class="door-face"><div class="entrance-copy"><p class="eyebrow">SMALL TOOLS. A BETTER EVERYDAY.</p><p class="entrance-headline">让日常，<br>顺手一点。</p><p class="headline-footnote">THOUGHTFULLY MADE BY XIAOFENG</p></div></div></div>
-      <div class="door door-right" aria-hidden="true"><div class="door-face"><div class="entrance-copy"><p class="eyebrow">SMALL TOOLS. A BETTER EVERYDAY.</p><p class="entrance-headline">让日常，<br>顺手一点。</p><p class="headline-footnote">THOUGHTFULLY MADE BY XIAOFENG</p></div></div></div>
-      <div class="door-light" aria-hidden="true"></div>
-      <div class="entrance-floor">
-        <div class="floor-line" aria-hidden="true"></div>
-        <button class="enter-button" id="enter-gallery"><span>走进作品展厅</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <p class="entrance-description">我是 Xiaofeng，做 Mac 小工具，也做网页应用。<br>把每天的小麻烦，变成顺手的小事。</p>
-        <div class="entrance-footer"><span>INDEPENDENT DEVELOPER</span><span>6 款作品 <i></i> 用心做小事</span></div>
+    <section class="scene plate" aria-labelledby="work-1" inert></section>
+    <section class="scene widget" aria-labelledby="widget-title" inert>
+      <div class="copy">
+        <div class="tag"><b></b>作品 03<span>/</span>Notion 桌面待办</div>
+        <h2 id="widget-title">Widget<em>ToDo</em></h2>
+        <p>写了几百行代码，<br>忘了回一条消息。</p>
+        <div class="actions">
+          <button class="primary" data-go="5"><svg><use href="#play"/></svg>试试桌面待办</button>
+          <a class="visit" href="index-notion.html" target="_blank" rel="noopener">产品详情<svg><use href="#up-right"/></svg></a>
+        </div>
       </div>
     </section>
-  </main>
-
-  <dialog class="menu-dialog" id="menu-dialog" aria-labelledby="menu-title">
-    <div class="menu-top"><p class="wordmark" id="menu-title">xiaofeng<span>.</span></p><button class="close-icon" data-close-menu aria-label="关闭导航菜单">×</button></div>
-    <div class="menu-body"><p class="eyebrow">TAKE A LOOK AROUND</p><nav aria-label="主导航"><button id="menu-work"><span>01</span>全部作品<i>→</i></button><button id="menu-about"><span>02</span>关于我<i>→</i></button><a href="https://github.com/klosexf" target="_blank" rel="noopener"><span>03</span>GitHub<i>→</i></a></nav></div>
-    <div class="menu-footer"><p>做小而称手的工具，<br>让日常顺手一点。</p><span>© 2026 XIAOFENG</span></div>
-  </dialog>
-
-  <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
-    <header class="dialog-bar"><span>ABOUT / XIAOFENG</span><button class="text-close" data-close-about>关闭 <span>×</span></button></header>
-    <div class="about-body"><p class="eyebrow"><span class="live-dot"></span> 一个独立开发者的工作室</p><h2 id="about-title">从日常的小事，<br>做起。</h2><p class="about-intro">我是 Xiaofeng，一名独立开发者。<br>目前在做 Mac 小工具、思维导图，<br>以及 UI 设计参考导航。</p><div class="about-principles"><section><span>01 / macOS</span><h3>少切一次窗口</h3><p>把复制记录、朗读和今日待办留在手边，让工具贴近日常工作的节奏。</p></section><section><span>02 / THINKING</span><h3>先看清内容的结构</h3><p>把长文档整理成思维导图，再继续编辑节点、调整层级，理清自己的思路。</p></section><section><span>03 / DESIGN</span><h3>从好的参考开始</h3><p>把分散的 UI 网站、组件与动效资源收在一处，让寻找设计参考更顺手。</p></section></div><a class="about-github" href="https://github.com/klosexf" target="_blank" rel="noopener">在 GitHub 看看我 <span>→</span></a></div>
-  </dialog>
-
-  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-title">
-    <header class="dialog-bar"><button class="text-close" id="close-product">← 返回展厅</button><span id="product-position">01 / 06</span><div class="product-step"><button id="previous-product" aria-label="上一个产品">←</button><button id="next-product" aria-label="下一个产品">→</button></div></header>
-    <div class="product-layout"><section class="product-media"><div class="media-stage" id="media-stage"></div><div class="media-caption"><span id="media-label" hidden>产品演示</span><button id="play-demo" type="button">从头播放 ↻</button></div><nav class="demo-chapters" id="demo-chapters" aria-label="选择演示步骤"></nav><p class="demo-step-description" id="demo-step-description"></p></section><section class="product-information"><p class="eyebrow" id="product-category"></p><div class="product-brand"><img id="product-icon" alt="" width="44" height="44"><h2 id="product-title"></h2></div><h3 id="product-headline"></h3><p class="product-description" id="product-description"></p><ul id="product-facts"></ul><a class="product-link" id="product-link" target="_blank" rel="noopener">打开产品页面 <span class="product-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><p class="product-note">为每天都会遇到的小事而做。</p></section></div>
-  </dialog>
-  <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
-  <noscript><div class="noscript-note">作品展厅需要 JavaScript。你也可以直接查看：<a href="landing-repaste.html">Repaste</a> · <a href="index-notion.html">WidgetToDo</a> · <a href="https://www.uipicks.top/">UIpicks</a> · <a href="products/timeglow/index.html">Timeglow</a> · <a href="index-readless.html">Readless</a> · <a href="index%20mindmap.html">MindMap AI</a></div></noscript>
+    <section class="scene plate" aria-labelledby="work-2" inert></section>
+    <section class="scene hours" aria-labelledby="hours-title" inert>
+      <div class="copy">
+        <div class="tag"><b></b>作品 04<span>/</span>应用与网站用时<b></b></div>
+        <h2 id="hours-title">Time<em>glow</em></h2>
+        <button class="hour-link" data-go="7">三个人对准了表。一下午却不见了。</button>
+      </div>
+      <button class="glass-switch" aria-label="让画中的时光倒流" aria-pressed="false" title="让画中的时光倒流"></button>
+    </section>
+    <section class="scene plate" aria-labelledby="work-3" inert></section>
+    <section class="scene listeners" aria-labelledby="readless-title" inert>
+      <div class="copy">
+        <div class="tag"><b></b>作品 05<span>/</span>Mac 选文朗读</div>
+        <h2 id="readless-title">Read<em>less</em></h2>
+        <p>信还没读完，<br>太阳快落山了。</p>
+        <div class="actions">
+          <button class="primary" data-go="9"><svg><use href="#play"/></svg>体验选文朗读</button>
+          <a class="visit" href="index-readless.html" target="_blank" rel="noopener">产品详情<svg><use href="#up-right"/></svg></a>
+        </div>
+      </div>
+      <button class="secret survey" aria-label="看看画廊入口的三道拱门" aria-pressed="false" title="看看画廊入口"></button>
+      <button class="secret speaker-touch" aria-label="点音箱听信" title="点音箱听信" aria-pressed="false"></button>
+      <button class="secret seal-touch" aria-label="轻触火漆，听看展邀请" title="听听看展邀请" aria-pressed="false"></button>
+    </section>
+    <section class="scene plate" aria-labelledby="work-4" inert></section>
+    <section class="scene council" aria-labelledby="council-title" inert>
+      <div class="copy">
+        <div class="tag"><b></b>作品 06<span>/</span>AI 文档转思维导图<b></b></div>
+        <h2 id="council-title">MindMap <em>AI</em></h2>
+        <button class="hour-link" data-go="11">「陛下，没请柬的人都排到河边了。」</button>
+      </div>
+      <button class="secret television" aria-label="查看画廊入口线稿" aria-pressed="false" title="查看画廊入口线稿">
+        <svg aria-hidden="true" viewBox="0 0 302 354" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M11 303V170C11 103 78 79 78 151V309 M84 310V150C84 79 175 38 175 132V317 M181 317V132C181 30 292 1 292 104V327 M4 305L299 331 M4 173L298 105" />
+        </svg>
+      </button>
+    </section>
+    <section class="scene plate" aria-labelledby="work-5" inert></section>
+  </div>
+  <button class="hotspot" id="hotspot" aria-label="走进 UIpicks" hidden><svg class="spark"><use href="#spark"/></svg><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>走进 UIpicks</span></button>
+</main>
+<template id="picks-preview">
+  <button class="picks-screen" aria-label="在展厅里打开 UIpicks 官网">
+    <span class="picks-viewport" aria-hidden="true">
+      <picture><source media="(max-width: 520px) and (orientation: portrait)" srcset="portfolio-demos/atelier-preview/art/uipicksmobile.jpg"><img src="portfolio-demos/atelier-preview/art/uipicks.jpg" alt="UIpicks 官网首页" fetchpriority="low"></picture>
+      <picture><source media="(max-width: 520px) and (orientation: portrait)" srcset="portfolio-demos/atelier-preview/art/bookmarkedmobile.jpg"><img src="portfolio-demos/atelier-preview/art/bookmarked.jpg" alt="" fetchpriority="low"></picture>
+      <picture><source media="(max-width: 520px) and (orientation: portrait)" srcset="portfolio-demos/atelier-preview/art/savedmobile.jpg"><img src="portfolio-demos/atelier-preview/art/saved.jpg" alt="" fetchpriority="low"></picture>
+      <span class="picks-target"></span>
+      <svg class="picks-pointer" viewBox="0 0 25 30"><path d="M2 2 2 24 8 18.5 13 28 17 26 12.5 17 21 17Z"/></svg>
+    </span>
+  </button>
+</template>
+<footer class="trail" hidden>
+  <button class="discover scroll-cue">
+    <span id="guide">继续下滑</span>
+    <svg class="scroll-arrows" viewBox="0 0 26 22" aria-hidden="true"><path d="m3 3 10 7 10-7"/><path d="m3 11 10 7 10-7"/></svg>
+    <svg class="collection-icon" aria-hidden="true"><use href="#grid"/></svg>
+  </button>
+</footer>
+<dialog id="admission" data-lenis-prevent aria-labelledby="admission-title" aria-describedby="admission-note">
+  <img class="ticket-velvet" alt="">
+  <div class="ticket-scene">
+    <button class="ticket-close circle" aria-label="关闭请柬，返回导图" autofocus><svg><use href="#close"/></svg></button>
+    <figure class="ticket-photo">
+      <div class="ticket-window"><img alt="开场照片里，戴红耳机的女孩"></div>
+      <figcaption>先替我收好，晚上会用到。</figcaption>
+      <div class="ticket-seal" aria-hidden="true"><i>ADMIT ONE</i>应邀入场<i>№ 006</i></div>
+    </figure>
+    <div class="admission-copy">
+      <div class="tag"><b></b> 水边画廊 <span>/</span> 今晚 18:00</div>
+      <h2 id="admission-title">原来，这张照片<br>就是你的请柬。</h2>
+      <p id="admission-note">「你来啦。我就知道你会把它带来。」</p>
+      <button class="back-to-map"><svg><use href="#arrow"/></svg>返回导图</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="drawer" aria-labelledby="panel-title" data-lenis-prevent>
+  <div class="sheet">
+    <header class="sheet-top">
+      <button class="return text-button"><svg><use href="#arrow"/></svg><span>返回展厅</span></button>
+      <span class="edition-mark">XIAOFENG &nbsp; / &nbsp; MMXXVI</span>
+      <button class="circle dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    </header>
+    <h2 class="sr" id="panel-title">作品目录</h2>
+    <div id="index-page" class="panel" hidden>
+      <div class="listing">
+        <div class="tag"><b></b>我做的六款工具</div>
+        <div class="works"></div><button class="index-about" data-panel="about">关于我 ↗</button>
+      </div>
+      <figure class="cover"><div class="still"><img alt=""></div><figcaption></figcaption></figure>
+    </div>
+    <div id="about-page" class="panel" hidden>
+      <div class="frontispiece"><img src="portfolio-demos/atelier-preview/art/inventor.jpg" alt="戴红色耳机、在笔记本电脑前工作的发明家"></div>
+      <div class="bio">
+        <div class="tag"><b></b>关于我</div>
+        <h3>Hi, I’m <em>Xiaofeng.</em></h3>
+        <p>我是一名独立开发者，做 Mac 小工具，也做网页应用。</p>
+        <p>复制过的那句话，今天要做的小事，来不及读完的文章。我的作品，大多从这些小麻烦开始。</p>
+        <a class="visit" href="https://github.com/klosexf" target="_blank" rel="noopener">在 GitHub 找到我<svg><use href="#up-right"/></svg></a>
+      </div>
+    </div>
+    <div id="demo-page" class="panel" hidden>
+      <div class="demonstration">
+        <div class="player"></div>
+        <div class="transport"><button class="text-button replay"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>重新演示</button><span class="step"></span><div><button class="circle prev" aria-label="上一个作品"><svg><use href="#arrow"/></svg></button><button class="circle next" aria-label="下一个作品"><svg><use href="#arrow"/></svg></button></div></div>
+      </div>
+      <div class="demo-copy">
+        <div class="tag"></div><h3></h3><h4></h4><p></p>
+        <a class="visit" target="_blank" rel="noopener">打开产品页面<svg><use href="#up-right"/></svg></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<noscript>浏览日常发明室需要启用 JavaScript。也可以直接查看产品页面。
+  <a href="https://www.uipicks.top/">UIpicks</a>
+  <a href="landing-repaste.html">Repaste</a>
+  <a href="index-notion.html">WidgetToDo</a>
+  <a href="products/timeglow/index.html">Timeglow</a>
+  <a href="index-readless.html">Readless</a>
+  <a href="index%20mindmap.html">MindMap AI</a>
+</noscript>
 </body>
 </html>

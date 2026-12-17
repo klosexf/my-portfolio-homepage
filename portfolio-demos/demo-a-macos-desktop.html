@@ -1,90 +1,11 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <base href="../">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="独立开发者 Xiaofeng 的产品作品集：Repaste、WidgetToDo、UIpicks、Timeglow、Readless、MindMap AI。让日常顺手一点。">
-  <meta property="og:title" content="Xiaofeng — 独立开发者 · 产品作品集">
-  <meta property="og:description" content="Repaste · WidgetToDo · UIpicks · Timeglow · Readless · MindMap AI，让日常顺手一点。">
-  <meta property="og:type" content="website">
-  <title>Xiaofeng — 独立开发者 · 产品作品集</title>
-  <link rel="icon" href="icon_512x512.png">
-  <link rel="preload" href="portfolio-demos/homepage/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio-demos/gallery/style.css?v=317e2e2053">
-  <link rel="stylesheet" href="portfolio-demos/gallery/hallway.css?v=748bf92864">
-  <link rel="stylesheet" href="portfolio-demos/gallery/artwork-navigation.css?v=4fe28f2dc1">
-  <link rel="stylesheet" href="portfolio-demos/gallery/gallery-upgrades.css?v=3433ddfbf8">
-  <link rel="stylesheet" href="portfolio-demos/gallery/exhibition-polish.css?v=5ba1741206">
-  <script src="portfolio-demos/gallery/products.js?v=c589d07813" defer></script>
-  <script src="portfolio-demos/gallery/hallway.js?v=7084f9b9be" defer></script>
-  <script src="portfolio-demos/gallery/demo-guide.js?v=ca83d199f1" defer></script>
-  <script src="portfolio-demos/gallery/card-previews.js?v=a9190f742a" defer></script>
-  <script src="portfolio-demos/gallery/app.js?v=3643f534ab" defer></script>
-  <script src="portfolio-demos/gallery/exhibit-labels.js?v=64f468369d" defer></script>
-  <link rel="stylesheet" href="portfolio-demos/gallery/navigation.css?v=00842bc4e7">
-  <link rel="stylesheet" href="portfolio-demos/gallery/lighting.css?v=a05ac41c9a">
-  <script src="portfolio-demos/gallery/lighting.js?v=267e60f193" defer></script>
+  <meta name="robots" content="noindex">
+  <title>日常发明室 · Xiaofeng</title>
+  <script>location.replace("../" + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0;url=../"></noscript>
 </head>
-<body data-scene="entrance">
-  <a class="skip-link" href="#enter-gallery">进入作品展厅</a>
-  <header class="navigation-bar">
-    <a class="wordmark" href="#entrance" aria-label="Xiaofeng，回到入口">xiaofeng<span>.</span></a>
-    <button class="menu-button" id="open-menu" aria-label="打开导航菜单" aria-haspopup="dialog"><span></span><span></span></button>
-  </header>
-
-  <main>
-    <section class="gallery" id="gallery" aria-label="产品作品展厅" inert>
-      <div class="gallery-viewport" id="gallery-viewport" tabindex="0" role="region" aria-roledescription="轮播" aria-label="横向作品展墙，滚轮或向左拖动浏览，也可使用左右方向键">
-        <div class="gallery-plane" id="gallery-plane"></div>
-      </div>
-      <div class="overview-heading"><p>THE COLLECTION / 06</p><h2>六款作品，都在这里。</h2><span>点击一件作品，看看它如何工作</span></div>
-      <div class="gallery-bottom">
-        <p class="gallery-hint" id="gallery-hint">滚动或向左拖动</p>
-        <div class="view-controls preview-dock" role="group" aria-label="作品导航">
-          <button class="hallway-arrow" id="hallway-previous" aria-label="浏览上一个作品">←</button>
-          <nav id="hallway-pagination" aria-label="跳转到指定作品"></nav>
-          <button class="hallway-arrow" id="hallway-next" aria-label="浏览下一个作品">→</button>
-          <span class="dock-divider" aria-hidden="true"></span>
-          <p class="dock-position" aria-label="当前作品"><span id="hallway-current">01</span><span class="dock-total"> / 06</span></p>
-          <span class="overview-dock-label">全部作品 <span>06</span></span>
-          <button class="overview-toggle" id="overview-toggle" type="button" aria-pressed="false" aria-controls="gallery-viewport"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx=".8"/><rect x="12" y="3" width="5" height="5" rx=".8"/><rect x="3" y="12" width="5" height="5" rx=".8"/><rect x="12" y="12" width="5" height="5" rx=".8"/></svg><span>全部作品</span></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="entrance" id="entrance" aria-labelledby="entrance-title">
-      <h1 class="sr-only" id="entrance-title">让日常，顺手一点。</h1>
-      <div class="door door-left" aria-hidden="true"><div class="door-face"><div class="entrance-copy"><p class="eyebrow">SMALL TOOLS. A BETTER EVERYDAY.</p><p class="entrance-headline">让日常，<br>顺手一点。</p><p class="headline-footnote">THOUGHTFULLY MADE BY XIAOFENG</p></div></div></div>
-      <div class="door door-right" aria-hidden="true"><div class="door-face"><div class="entrance-copy"><p class="eyebrow">SMALL TOOLS. A BETTER EVERYDAY.</p><p class="entrance-headline">让日常，<br>顺手一点。</p><p class="headline-footnote">THOUGHTFULLY MADE BY XIAOFENG</p></div></div></div>
-      <div class="door-light" aria-hidden="true"></div>
-      <div class="entrance-floor">
-        <div class="floor-line" aria-hidden="true"></div>
-        <button class="enter-button" id="enter-gallery"><span>走进作品展厅</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <p class="entrance-description">我是 Xiaofeng，做 Mac 小工具，也做网页应用。<br>把每天的小麻烦，变成顺手的小事。</p>
-        <div class="entrance-footer"><span>INDEPENDENT DEVELOPER</span><span>6 款作品 <i></i> 用心做小事</span></div>
-      </div>
-    </section>
-  </main>
-
-  <dialog class="menu-dialog" id="menu-dialog" aria-labelledby="menu-title">
-    <div class="menu-top"><p class="wordmark" id="menu-title">xiaofeng<span>.</span></p><button class="close-icon" data-close-menu aria-label="关闭导航菜单">×</button></div>
-    <div class="menu-body"><p class="eyebrow">TAKE A LOOK AROUND</p><nav aria-label="主导航"><button id="menu-work"><span>01</span>全部作品<i>→</i></button><button id="menu-about"><span>02</span>关于我<i>→</i></button><a href="https://github.com/klosexf" target="_blank" rel="noopener"><span>03</span>GitHub<i>→</i></a></nav></div>
-    <div class="menu-footer"><p>做小而称手的工具，<br>让日常顺手一点。</p><span>© 2026 XIAOFENG</span></div>
-  </dialog>
-
-  <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
-    <header class="dialog-bar"><span>ABOUT / XIAOFENG</span><button class="text-close" data-close-about>关闭 <span>×</span></button></header>
-    <div class="about-body"><p class="eyebrow"><span class="live-dot"></span> 一个独立开发者的工作室</p><h2 id="about-title">从日常的小事，<br>做起。</h2><p class="about-intro">我是 Xiaofeng，一名独立开发者。<br>目前在做 Mac 小工具、思维导图，<br>以及 UI 设计参考导航。</p><div class="about-principles"><section><span>01 / macOS</span><h3>少切一次窗口</h3><p>把复制记录、朗读和今日待办留在手边，让工具贴近日常工作的节奏。</p></section><section><span>02 / THINKING</span><h3>先看清内容的结构</h3><p>把长文档整理成思维导图，再继续编辑节点、调整层级，理清自己的思路。</p></section><section><span>03 / DESIGN</span><h3>从好的参考开始</h3><p>把分散的 UI 网站、组件与动效资源收在一处，让寻找设计参考更顺手。</p></section></div><a class="about-github" href="https://github.com/klosexf" target="_blank" rel="noopener">在 GitHub 看看我 <span>→</span></a></div>
-  </dialog>
-
-  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-title">
-    <header class="dialog-bar"><button class="text-close" id="close-product">← 返回展厅</button><span id="product-position">01 / 06</span><div class="product-step"><button id="previous-product" aria-label="上一个产品">←</button><button id="next-product" aria-label="下一个产品">→</button></div></header>
-    <div class="product-layout"><section class="product-media"><div class="media-stage" id="media-stage"></div><div class="media-caption"><span id="media-label" hidden>产品演示</span><button id="play-demo" type="button">从头播放 ↻</button></div><nav class="demo-chapters" id="demo-chapters" aria-label="选择演示步骤"></nav><p class="demo-step-description" id="demo-step-description"></p></section><section class="product-information"><p class="eyebrow" id="product-category"></p><div class="product-brand"><img id="product-icon" alt="" width="44" height="44"><h2 id="product-title"></h2></div><h3 id="product-headline"></h3><p class="product-description" id="product-description"></p><ul id="product-facts"></ul><a class="product-link" id="product-link" target="_blank" rel="noopener">打开产品页面 <span class="product-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><p class="product-note">为每天都会遇到的小事而做。</p></section></div>
-  </dialog>
-  <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
-  <noscript><div class="noscript-note">作品展厅需要 JavaScript。你也可以直接查看：<a href="landing-repaste.html">Repaste</a> · <a href="index-notion.html">WidgetToDo</a> · <a href="https://www.uipicks.top/">UIpicks</a> · <a href="products/timeglow/index.html">Timeglow</a> · <a href="index-readless.html">Readless</a> · <a href="index%20mindmap.html">MindMap AI</a></div></noscript>
-</body>
+<body><a href="../">进入日常发明室</a></body>
 </html>

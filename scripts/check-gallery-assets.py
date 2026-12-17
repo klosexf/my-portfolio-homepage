@@ -39,6 +39,9 @@ class Resources(HTMLParser):
         attrs = dict(attrs)
         if tag == 'base':
             raise ValueError('Canonical homepage and demos must not change the resource base.')
+        if 'srcset' in attrs:
+            for candidate in attrs['srcset'].split(','):
+                reference(candidate.strip().split()[0], self.owner)
         for key in ['src', 'href']:
             if key in attrs:
                 reference(attrs[key], self.owner, follow=tag != 'a')
