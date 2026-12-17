@@ -76,33 +76,12 @@ export function installPanels(catalog, onOpen, motion) {
   function loadFrame() {
     const item = items[selected]
     const frame = document.createElement('iframe')
-    const site = item === catalog.uipicks
-    $('#demo-page').classList.toggle('official', site)
-    $('.replay').lastChild.textContent = site ? '重新加载' : '重新演示'
-    if (site) {
-      // Give the original site the full viewport, including its own responsive
-      // navigation. Leave the tour's page scrolling outside this modal.
-      frame.src = item.href
-      frame.referrerPolicy = 'no-referrer'
-      frame.title = 'UIpicks 官网'
-      frame.setAttribute(
-        'sandbox',
-        'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-downloads',
-      )
-    } else {
-      frame.src = asset(item.demo)
-      frame.title = item.name + ' 产品演示'
-    }
+    // Previous/next stays inside the local demos. The live site opens only via a link.
+    frame.src = asset(item.demo)
+    frame.title = item.name + ' 产品演示'
     player.dataset.work = Object.keys(catalog)[selected]
     player.style.background = item.background
-    if (site) {
-      const loading = document.createElement('span')
-      loading.className = 'site-loading'
-      loading.textContent = '正在打开 UIpicks 官网…'
-      loading.setAttribute('role', 'status')
-      frame.onload = () => loading.remove()
-      player.replaceChildren(loading, frame)
-    } else player.replaceChildren(frame)
+    player.replaceChildren(frame)
   }
   function showDemo(i) {
     if (page !== 'demo') cameFromIndex = page === 'index'
@@ -116,21 +95,25 @@ export function installPanels(catalog, onOpen, motion) {
     copy.querySelector('p').textContent = item.description
     copy.querySelector('a').href = asset(item.href)
     copy.querySelector('a').firstChild.textContent =
-      item === catalog.uipicks ? '新窗口打开' : '打开产品页面'
+      item === catalog.uipicks ? '体验官网' : '打开产品页面'
     step.textContent = number(selected) + ' / ' + number(items.length - 1)
-    $('#panel-title').textContent = item === catalog.uipicks ? 'UIpicks 官网' : item.name + ' 演示'
+    $('#panel-title').textContent = item.name + ' 演示'
     loadFrame()
     if (wasOpen && motion())
       gsap.fromTo([copy, player], { opacity: 0.35 }, { opacity: 1, duration: 0.4, overwrite: true })
   }
   for (const [i, item] of items.entries()) {
-    const button = document.createElement('button')
-    button.className = 'work'
-    button.innerHTML =
-      '<span>' + number(i) + '</span>' + item.name + '<small>' + item.task + '</small><svg aria-hidden="true"><use href="#arrow"/></svg>'
-    button.onfocus = button.onpointerenter = () => highlight(i)
-    button.onclick = () => showDemo(i)
-    $('.works').append(button)
+    const external = item === catalog.uipicks
+    const entry = document.createElement(external ? 'a' : 'button')
+    entry.className = 'work'
+    entry.innerHTML = `<span>${number(i)}</span>${item.name}<small>${item.task}</small><svg aria-hidden="true"><use href="#${external ? 'up-right' : 'arrow'}"/></svg>`
+    entry.onfocus = entry.onpointerenter = () => highlight(i)
+    if (external) {
+      entry.href = item.href
+      entry.target = '_blank'
+      entry.rel = 'noopener'
+    } else entry.onclick = () => showDemo(i)
+    $('.works').append(entry)
   }
   const back = () => {
     if (cameFromIndex && page !== 'index') showIndex(page === 'demo')

@@ -297,7 +297,9 @@ export function installPerformances(catalog, open, canMove) {
           <button class="playback circle" aria-label="暂停演示"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
           <button class="restart" title="重新演示" aria-label="重新演示"><svg><use href="#redo"/></svg></button>
           <span></span>
-          <button class="enlarge" aria-label="放大查看 ${item.name} 演示">放大演示<svg><use href="#expand"/></svg></button>
+          ${info.key === 'uipicks'
+            ? `<a class="enlarge" href="${href}" target="_blank" rel="noopener" aria-label="体验官网（在新标签页打开 UIpicks）">体验官网<svg><use href="#up-right"/></svg></a>`
+            : `<button class="enlarge" aria-label="放大查看 ${item.name} 演示">放大演示<svg><use href="#expand"/></svg></button>`}
         </div>
       </div>`
     if (i === 2) {
@@ -355,7 +357,7 @@ export function installPerformances(catalog, open, canMove) {
     }
     if (i === 0) {
       panel.querySelector('.visit').firstChild.textContent = '访问官网'
-      picks = installPicks(panel, canMove, () => open(Object.keys(catalog).indexOf(info.key)))
+      picks = installPicks(panel, canMove, href)
       continue
     }
     buttons[i] = panel.querySelector('.playback')

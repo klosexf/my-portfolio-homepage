@@ -1510,17 +1510,17 @@ body.exhibit .stage::after {
 .garden .deck {
   margin-top: 0;
 }
-.deck button {
+.deck :is(button, a) {
   height: 38px;
   min-width: 34px;
   gap: 8px;
 }
-.deck button svg {
+.deck :is(button, a) svg {
   width: 16px;
   height: 16px;
   transition: transform 0.38s;
 }
-.deck button:hover svg {
+.deck :is(button, a):hover svg {
   transform: scale(1.18);
 }
 .deck .restart:hover svg {
@@ -1690,7 +1690,7 @@ body.exhibit .stage::after {
   .deck .enlarge {
     letter-spacing: 0.03em;
   }
-  .deck button {
+  .deck :is(button, a) {
     height: 36px;
   }
   .plate.garden .caption,
@@ -1767,7 +1767,7 @@ body.exhibit .stage::after {
     font-size: 12px;
     min-height: 30px;
   }
-  .deck button,
+  .deck :is(button, a),
   .deck .playback {
     height: 29px;
     min-width: 29px;
@@ -2294,7 +2294,6 @@ body.exhibit .stage::after {
   box-shadow:
     0 0.6cqw 1.4cqw #5728061a,
     0 3cqw 7cqw -1.4cqw #652a073d;
-  cursor: zoom-in;
   touch-action: pan-y pinch-zoom;
 }
 .picks-viewport,
@@ -2391,79 +2390,6 @@ body.exhibit .stage::after {
   }
   .picks-pointer path {
     display: none;
-  }
-}
-
-/* The real UIpicks site is scrollable only in its dedicated viewer. */
-#demo-page.official {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px 3vw;
-  padding: 1.5vh 0;
-  min-height: 0;
-}
-#demo-page.official .demonstration {
-  display: contents;
-}
-#demo-page.official .player {
-  align-self: stretch;
-  grid-column: 1/-1;
-  aspect-ratio: auto;
-  max-height: none;
-  min-height: 62svh;
-  border-radius: 12px;
-  box-shadow: 0 4px 26px #37251010;
-}
-.official .player iframe {
-  inset: 0;
-}
-.site-loading {
-  font: 500 16px/1.4 var(--song);
-  color: var(--ink);
-}
-.official .demo-copy > :not(a) {
-  display: none;
-}
-.official .demo-copy a,
-.official .transport {
-  margin: 0;
-}
-.official .demo-copy a {
-  white-space: nowrap;
-  font-size: 13px;
-}
-.sheet:has(.official:not([hidden])) {
-  height: 100dvh;
-  min-height: 0;
-  padding: 1.5svh 2.5vw 0;
-}
-.sheet:has(.official:not([hidden])) .sheet-top {
-  padding-bottom: 1svh;
-}
-@media (max-width: 650px) {
-  .official .step {
-    display: none;
-  }
-  .official .transport > div {
-    gap: 4px;
-  }
-  .sheet:has(.official:not([hidden])) {
-    padding-inline: 0;
-  }
-  .sheet:has(.official:not([hidden])) .sheet-top {
-    padding-inline: 3vw;
-  }
-  .official .demo-copy {
-    padding-right: 3vw;
-  }
-  .official .transport {
-    padding-left: 3vw;
-  }
-  #demo-page.official .player {
-    border-radius: 0;
   }
 }
 

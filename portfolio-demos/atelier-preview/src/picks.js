@@ -6,22 +6,18 @@ const mix = (a, b, t) => a + (b - a) * t
 // Unmodified browser captures from the live desktop and phone layouts.
 // Only the camera and pointer animate in this layer. The interactive view
 // opens the site itself, so the walkthrough never mutates a visitor's bookmarks.
-export function installPicks(panel, canMove, open) {
+export function installPicks(panel, canMove, href) {
   const image = document.querySelector('.pictures img').src
   const live = panel.querySelector('.live')
   live.removeAttribute('inert')
   live.append(document.querySelector('#picks-preview').content.cloneNode(true))
-  const screen = live.querySelector('.picks-screen')
+  live.querySelector('.picks-screen').href = href
   const viewport = live.querySelector('.picks-viewport')
   const shot = live.querySelector('.picks-target')
   const pointer = live.querySelector('.picks-pointer')
   const [home, bookmarked, collection] = live.querySelectorAll('picture')
-  const enlarge = panel.querySelector('.enlarge')
   const play = panel.querySelector('.playback'),
     replay = panel.querySelector('.restart')
-  enlarge.firstChild.textContent = '体验官网'
-  enlarge.setAttribute('aria-label', '打开 UIpicks 官网')
-  screen.onclick = enlarge.onclick = open
 
   const compact = matchMedia('(max-width: 520px) and (orientation: portrait)')
   const sound = () => document.dispatchEvent(new Event('ateliersave'))
