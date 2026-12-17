@@ -7,8 +7,6 @@ import { installPerformances } from './performances.js'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { makeExhibition } from './atelier.js'
-import { installPanels } from './panels.js'
-import { exhibitionCatalog } from './uses.js'
 
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)]
@@ -81,7 +79,7 @@ function playhead() {
   const y=travel.isScrolling==='smooth' && traveling(progress) ? travel.animatedScroll : frameY
   return playheadAt(clamp(y / frameLimit) * (last - first) + first)
 }
-const catalog = exhibitionCatalog(productCatalog)
+const { catalog, panels, takeSelection } = window.atelierNavigation
 const tools = Object.values(catalog)
 const runningTitle = $('.work-title')
 all('.front-lower nav button').forEach((button, i) => {
@@ -134,8 +132,8 @@ for (const [index, handle] of all('.turn').entries()) {
     turnTo((Math.floor(state.angle / tau + 0.5) + 1) * tau, 1.85)
   }
 }
-const panels = installPanels(
-  catalog,
+panels.connect(
+  gsap,
   (lock) => {
     performances.block(lock)
     blocked = lock
@@ -264,7 +262,7 @@ function mark(index) {
   const hasPrimary = [2, 4, 8].includes(index)
   const action = atEnd ? '回看六款工具' : index % 2 ? '下一款 · ' + tools[(index + 1) / 2].name : item.next
   guide.textContent = hasPrimary ? '下滑看演示' : action
-  discover.setAttribute('aria-label', atEnd ? '打开作品目录，回看六款工具' : action)
+  discover.setAttribute('aria-label', atEnd ? '打开快速体验，回看六款工具' : action)
   if (index % 2 === 0) {
     const hint = ['走进 UIpicks', '观看 Repaste 演示', '观看 WidgetToDo 演示', '观看 Timeglow 演示','观看 Readless 演示','观看 MindMap AI 演示'][index / 2]
     hotspot.setAttribute('aria-label', hint)
@@ -519,6 +517,9 @@ canvas.addEventListener('webglcontextlost', (e) => {
 canvas.addEventListener('webglcontextrestored', loadArt)
 async function loadArt() {
   try {
+    // Only the renderer needs the hidden textures. Its detached image copies
+    // must load eagerly for decode() to resolve without a viewport.
+    for (const image of all('#print-atlases img, .stage img[loading="lazy"]')) image.loading = 'eager'
     rendering = await makeExhibition(canvas, backdrops, performances.ending)
     if (rendering) dirty = true
   } catch (error) {
@@ -635,11 +636,13 @@ function showLinkedScene() {
   dirty = true
 }
 window.addEventListener('hashchange', showLinkedScene)
-showLinkedScene()
+const pending = takeSelection()
+if (!$('#drawer').open && pending === null) showLinkedScene()
 layout(playhead())
 requestAnimationFrame(tick)
 loadArt()
-if (canMove() && scrollY < 10) {
+if (pending !== null) go(pending)
+else if (canMove() && scrollY < 10 && !blocked) {
   const intro = gsap.timeline({ delay: 0.06, defaults: { ease: 'power3.out' } })
   intro
     .from('.mast', { opacity: 0, duration: 0.8, clearProps: 'opacity' }, 0)

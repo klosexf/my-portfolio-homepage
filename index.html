@@ -14,17 +14,16 @@
   <link rel="preload" href="portfolio-demos/atelier-preview/art/inventor.jpg" as="image" fetchpriority="high">
   <link rel="preload" href="portfolio-demos/atelier-preview/art/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="portfolio-demos/atelier-preview/art/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio-demos/atelier-preview/style.css?v=b29cc5cb6e">
-  <script defer src="portfolio-demos/gallery/products.js?v=c589d07813"></script>
-  <script defer src="portfolio-demos/atelier-preview/atelier.js?v=fd0efe00b8"></script>
+  <link rel="stylesheet" href="portfolio-demos/atelier-preview/style.css?v=f1c136f8ff">
+  <script defer fetchpriority="high" src="portfolio-demos/atelier-preview/atelier.js?v=196499416b"></script>
   <script>document.documentElement.dataset.source = new URL('portfolio-demos/atelier-preview/', document.baseURI).href</script>
 </head>
 <body class="at-cover">
 <div hidden aria-hidden="true" id="print-atlases">
-  <img src="portfolio-demos/atelier-preview/art/craft.jpg" alt="" decoding="async">
-  <img src="portfolio-demos/atelier-preview/art/elements.jpg" alt="" decoding="async">
-  <img src="portfolio-demos/atelier-preview/art/memory.jpg" alt="" decoding="async">
-  <img src="portfolio-demos/atelier-preview/art/light.jpg" alt="" decoding="async">
+  <img src="portfolio-demos/atelier-preview/art/craft.jpg" alt="" decoding="async" loading="lazy" fetchpriority="low">
+  <img src="portfolio-demos/atelier-preview/art/elements.jpg" alt="" decoding="async" loading="lazy" fetchpriority="low">
+  <img src="portfolio-demos/atelier-preview/art/memory.jpg" alt="" decoding="async" loading="lazy" fetchpriority="low">
+  <img src="portfolio-demos/atelier-preview/art/light.jpg" alt="" decoding="async" loading="lazy" fetchpriority="low">
 </div>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -40,17 +39,17 @@
   </defs>
 </svg>
 <div class="stage" aria-hidden="true">
-  <div class="pictures"><img src="portfolio-demos/atelier-preview/art/inventor.jpg" alt="" fetchpriority="high"><img src="portfolio-demos/atelier-preview/art/archivist.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/coder.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/hours.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/proofs.jpg" alt="左侧女士听看展邀请，右侧女士戴着 Apple Vision Pro 抬手寻找画廊入口，桌上有智能音箱与耳机盒"><img src="portfolio-demos/atelier-preview/art/council.jpg" alt="宫廷里，众人一起查看水边画廊的三道拱门"></div>
-  <div class="tables"><img src="portfolio-demos/atelier-preview/art/music.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/atlas.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/keyboard.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/workshop.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/vellum.jpg" alt=""><img src="portfolio-demos/atelier-preview/art/damask.jpg" alt=""></div>
+  <div class="pictures"><img src="portfolio-demos/atelier-preview/art/inventor.jpg" alt="" fetchpriority="high"><img src="portfolio-demos/atelier-preview/art/archivist.jpg" alt="" fetchpriority="low"><img src="portfolio-demos/atelier-preview/art/coder.jpg" alt="" fetchpriority="low"><img src="portfolio-demos/atelier-preview/art/hours.jpg" alt="" fetchpriority="low"><img src="portfolio-demos/atelier-preview/art/proofs.jpg" alt="左侧女士听看展邀请，右侧女士戴着 Apple Vision Pro 抬手寻找画廊入口，桌上有智能音箱与耳机盒"><img src="portfolio-demos/atelier-preview/art/council.jpg" alt="宫廷里，众人一起查看水边画廊的三道拱门"></div>
+  <div class="tables"><img src="portfolio-demos/atelier-preview/art/music.jpg" alt="" fetchpriority="low"><img src="portfolio-demos/atelier-preview/art/atlas.jpg" alt="" fetchpriority="low"><img src="portfolio-demos/atelier-preview/art/keyboard.jpg" alt="" fetchpriority="low"><img src="portfolio-demos/atelier-preview/art/workshop.jpg" alt="" fetchpriority="low"><img src="portfolio-demos/atelier-preview/art/vellum.jpg" alt="" fetchpriority="low"><img src="portfolio-demos/atelier-preview/art/damask.jpg" alt="" fetchpriority="low"></div>
   <div class="front-art">
-    <img data-plate src="portfolio-demos/atelier-preview/art/valley.jpg" alt="">
-    <img data-plate src="portfolio-demos/atelier-preview/art/overture.jpg" alt="" hidden>
-    <img data-plate src="portfolio-demos/atelier-preview/art/velvet.jpg" alt="" hidden>
+    <img data-plate src="portfolio-demos/atelier-preview/art/valley.jpg" alt="" fetchpriority="low">
+    <img data-plate src="portfolio-demos/atelier-preview/art/overture.jpg" alt="" hidden loading="lazy" fetchpriority="low">
+    <img data-plate src="portfolio-demos/atelier-preview/art/velvet.jpg" alt="" hidden loading="lazy" fetchpriority="low">
     <img src="portfolio-demos/atelier-preview/art/handoff.jpg" alt="" fetchpriority="high">
   </div>
-  <img hidden id="loggia" src="portfolio-demos/atelier-preview/art/loggia.jpg" alt="">
-  <img hidden id="brocade" src="portfolio-demos/atelier-preview/art/brocade.jpg" alt="">
-  <img hidden id="lining" src="portfolio-demos/atelier-preview/art/lining.jpg" alt="">
+  <img hidden id="loggia" loading="lazy" src="portfolio-demos/atelier-preview/art/loggia.jpg" alt="" fetchpriority="low">
+  <img hidden id="brocade" loading="lazy" src="portfolio-demos/atelier-preview/art/brocade.jpg" alt="" fetchpriority="low">
+  <img hidden id="lining" loading="lazy" src="portfolio-demos/atelier-preview/art/lining.jpg" alt="" fetchpriority="low">
   <canvas id="paint"></canvas>
   <div class="shade"></div>
 </div>
@@ -59,7 +58,7 @@
   <div class="work-title" hidden aria-hidden="true"><b></b><span></span></div>
   <nav aria-label="主导航">
     <button class="text-button about" data-panel="about">关于我<svg><use href="#up-right"/></svg></button>
-    <button class="text-button" aria-label="作品目录" data-panel="index"><svg class="grid-icon"><use href="#grid"/></svg><span class="index-label"><span>作品</span>目录</span><sup>06</sup></button>
+    <button class="text-button" aria-label="快速体验" data-panel="index"><svg class="grid-icon"><use href="#grid"/></svg><span class="index-label">快速体验</span><sup>06</sup></button>
   </nav>
 </header>
 <main id="tour">
@@ -67,14 +66,14 @@
     <div class="front-frame">
       <h2 lang="en">The<br>Digital<br>Atelier<span class="folio-name" lang="zh-CN">日常发明室</span></h2>
       <div class="front-lower">
-        <p><span>画里的人，用上了我做的六款工具。</span></p>
+        <p role="status"><span>画里的人，用上了我做的六款工具。</span></p>
         <nav aria-label="按作品进入">
-          <button data-go="0"><span>UIpicks</span><i>I</i></button>
-          <button data-go="2"><span>Repaste</span><i>II</i></button>
-          <button data-go="4"><span>WidgetToDo</span><i>III</i></button>
-          <button data-go="6"><span>Timeglow</span><i>IV</i></button>
-          <button data-go="8"><span>Readless</span><i>V</i></button>
-          <button data-go="10"><span>MindMap AI</span><i>VI</i></button>
+          <button data-go="0"><span>UIpicks</span><i>找设计参考</i></button>
+          <button data-go="2"><span>Repaste</span><i>找回复制记录</i></button>
+          <button data-go="4"><span>WidgetToDo</span><i>管理桌面待办</i></button>
+          <button data-go="6"><span>Timeglow</span><i>统计应用用时</i></button>
+          <button data-go="8"><span>Readless</span><i>朗读选中文字</i></button>
+          <button data-go="10"><span>MindMap AI</span><i>文档转导图</i></button>
         </nav>
       </div>
     </div>
@@ -199,7 +198,7 @@
       <span class="edition-mark">XIAOFENG &nbsp; / &nbsp; MMXXVI</span>
       <button class="circle dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
     </header>
-    <h2 class="sr" id="panel-title">作品目录</h2>
+    <h2 class="sr" id="panel-title">快速体验</h2>
     <div id="index-page" class="panel" hidden>
       <div class="listing">
         <div class="tag"><b></b>我做的六款工具</div>
@@ -237,5 +236,142 @@
   <a href="index-readless.html">Readless</a>
   <a href="index%20mindmap.html">MindMap AI</a>
 </noscript>
+<script>'use strict';
+
+// Public product catalog for the Xiaofeng exhibition homepage.
+const productCatalog = {
+  "repaste": {
+    "name": "Repaste",
+    "summary": "藏在 Mac 刘海里的剪贴板管理工具",
+    "tagline": "剪贴板，藏进刘海里",
+    "featured": true,
+    "category": "macOS · 剪贴板管理",
+    "headline": "剪贴板，\n就在刘海里。",
+    "description": "鼠标滑到刘海，剪贴板历史就展开。把刚刚复制的内容，放回你正在做的事情里。",
+    "facts": [
+      "文本、链接、图片，一处整理",
+      "按来源 App 查找复制记录"
+    ],
+    "image": "portfolio-demos/homepage/assets/repaste.jpg",
+    "imageAlt": "Repaste 剪贴板面板的现有界面演示",
+    "imageWidth": 980,
+    "imageHeight": 640,
+    "icon": "portfolio-demos/repaste-app-icon.svg",
+    "demo": "portfolio-demos/embed-repaste.html",
+    "href": "landing-repaste.html",
+    "background": "#272536"
+  },
+  "wtd": {
+    "name": "WidgetToDo",
+    "summary": "把 Notion 待办和日记放到 Mac 桌面的工具",
+    "tagline": "今日待办，留在眼前",
+    "featured": true,
+    "category": "macOS · Notion 桌面小组件",
+    "headline": "让今日待办，\n留在眼前。",
+    "description": "把 Notion 待办与日记放在桌面。今天要做的事，和想记下的一句话，都有自己的位置。",
+    "facts": [
+      "待办与日记，随时切换",
+      "改动同步回 Notion"
+    ],
+    "image": "portfolio-demos/homepage/assets/wtd.jpg",
+    "imageAlt": "WidgetToDo 桌面待办的现有界面演示",
+    "imageWidth": 400,
+    "imageHeight": 530,
+    "icon": "portfolio-demos/wtd-app-icon.png",
+    "demo": "portfolio-demos/embed-wtd.html",
+    "href": "index-notion.html",
+    "background": "#efece5"
+  },
+  "uipicks": {
+    "name": "UIpicks",
+    "summary": "查找 UI 网站、组件与动效的设计资源导航",
+    "tagline": "好设计，从好参考开始",
+    "featured": false,
+    "category": "Web · UI 设计资源导航",
+    "headline": "找设计参考，\n从这里开始。",
+    "description": "把分散的 UI 灵感网站、组件与动效资源收在一处。按分类搜索，或用布局与风格找到具体案例，把中意的参考留在手边。",
+    "facts": [
+      "按分类、关键词与资源能力筛选",
+      "按布局与风格找案例，预览并收藏"
+    ],
+    "image": "portfolio-demos/homepage/assets/uipicks-poster.svg",
+    "imageAlt": "UIpicks 资源分类与真实页面案例的界面演示",
+    "imageWidth": 1120,
+    "imageHeight": 630,
+    "icon": "portfolio-demos/homepage/assets/uipicks-mark.svg",
+    "demo": "portfolio-demos/embed-uipicks.html",
+    "demoNote": "精选内容交互演示 · 可手动筛选、预览与收藏",
+    "href": "https://www.uipicks.top/",
+    "background": "#f0efed"
+  },
+  "timeglow": {
+    "name": "Timeglow",
+    "summary": "自动记录 Mac 应用与网站用时，在屏幕边缘看见每日进度",
+    "tagline": "看见时间去向，找回一天的分寸",
+    "featured": true,
+    "category": "macOS · 应用与网站用时",
+    "headline": "看见时间去向，\n找回一天的分寸。",
+    "description": "自动记录应用与网站用时，用一枚贴边书签查看今日进度。选择计入每日限额的范围，在设定的节点，收到写给自己的提醒。",
+    "facts": [
+      "贴边书签，一键展开今日用时概览",
+      "自定义提醒文案，按节点收到通知",
+      "按今日、每周与累计回顾使用统计"
+    ],
+    "image": "products/timeglow/assets/portfolio-preview.png",
+    "imageAlt": "Timeglow 贴边书签与今日应用、网站用时概览，使用示例数据",
+    "imageWidth": 1040,
+    "imageHeight": 650,
+    "icon": "products/timeglow/assets/timeglow.png?v=678111dea9",
+    "demo": "products/timeglow/demo.html",
+    "href": "products/timeglow/index.html",
+    "background": "#e7e4dd"
+  },
+  "readless": {
+    "name": "Readless",
+    "summary": "选中文字就能朗读的 Mac 听读工具",
+    "tagline": "把长文，读给你听",
+    "featured": true,
+    "category": "macOS · 桌面听读助手",
+    "headline": "把长文，\n读给你听。",
+    "description": "选中文字，按下 ⌥R 开始朗读。让没读完的长文，陪你走过通勤和忙碌的间隙。",
+    "facts": [
+      "清洗链接、脚注与硬断行",
+      "切换 App，也能继续聆听"
+    ],
+    "image": "portfolio-demos/homepage/assets/readless.jpg",
+    "imageAlt": "Readless 文档朗读与播放条的现有界面演示",
+    "imageWidth": 1080,
+    "imageHeight": 524,
+    "icon": "portfolio-demos/gallery/assets/readless-mark.png",
+    "demo": "portfolio-demos/embed-readless.html",
+    "href": "index-readless.html",
+    "background": "#273346"
+  },
+  "mindmap": {
+    "name": "MindMap AI",
+    "summary": "把文字、PDF 和网页变成思维导图的 AI 工具",
+    "tagline": "让文档，长成一张图",
+    "featured": true,
+    "category": "AI · 文档与思维导图",
+    "headline": "让一份文档，\n长成一张图。",
+    "description": "粘贴文字、上传 PDF 或放入链接，让内容的结构逐渐展开，再继续编辑和整理自己的思路。",
+    "facts": [
+      "把长内容整理为思维导图",
+      "生成后，继续编辑与重组"
+    ],
+    "image": "portfolio-demos/homepage/assets/mindmap-poster.jpg",
+    "imageAlt": "MindMap AI 思维导图界面",
+    "imageWidth": 1280,
+    "imageHeight": 640,
+    "icon": "portfolio-demos/homepage/assets/mindmap-mark.svg",
+    "demo": "portfolio-demos/embed-mindmap.html",
+    "demoNote": "跟随演示，体验从输入到整理导图的完整流程",
+    "href": "index%20mindmap.html",
+    "background": "#f8f1e5"
+  }
+};
+
+;(()=>{var o=r=>document.querySelector(r),E=r=>String(r+1).padStart(2,"0"),T=r=>new URL(r,new URL("../../",document.documentElement.dataset.source||document.baseURI)).href;function N(r){let a,k=()=>!1,h=e=>{document.documentElement.style.overflow=e?"hidden":""},d=Object.values(r),i=o("#drawer"),y=o(".player"),_=o(".step"),p=o(".demo-copy"),P=o(".still"),z=o("#picks-preview").content.querySelector(".picks-viewport img"),B=new URL(z.getAttribute("src"),document.baseURI).href,b={demo:"\u4F5C\u54C1\u6F14\u793A",about:"\u5173\u4E8E\u6211",index:"\u5FEB\u901F\u4F53\u9A8C"},l="",s=0,f=!1;function O(e){let t=d[e];document.querySelectorAll(".work").forEach((c,g)=>c.classList.toggle("active",g===e)),P.style.background=t.background;let n=P.querySelector("img");n.src=t===r.uipicks?B:T(t.image),n.alt=t===r.uipicks?"UIpicks \u5B98\u7F51\u9996\u9875":t.imageAlt,o(".cover figcaption").textContent=t.summary,k()&&a.fromTo(n,{y:9,opacity:.35},{y:0,opacity:1,duration:.32,overwrite:!0})}function C(e){let t=i.open;t||(h(!0),i.showModal()),e!=="demo"&&y.replaceChildren(),l=e;for(let n in b)o("#"+n+"-page").hidden=n!==e;o("#panel-title").textContent=b[e],o(".return span").textContent=e!=="index"&&f?b.index:"\u8FD4\u56DE\u5C55\u5385",i.scrollTop=0,k()&&(t||a.fromTo(i,{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:.58,ease:"power4.inOut",clearProps:"clipPath",overwrite:!0}),a.fromTo(o("#"+e+"-page"),{y:t?12:30,opacity:0},{y:0,opacity:1,duration:.46,delay:t?0:.18,ease:"power2.out",overwrite:!0})),o(".return").focus({preventScroll:!0})}function S(e=!1){f=!1,C("index");let t=Math.floor(Number(document.body.dataset.scene||0)/2);O(e?s:Math.max(0,t)),e&&document.querySelectorAll(".work")[s].focus({preventScroll:!0})}function R(e=-1){let t=d[s],n=document.createElement("iframe"),c=new URL(T(t.demo));e>=0&&c.searchParams.set("step",e),n.src=c.href,n.title=t.name+" \u4EA7\u54C1\u6F14\u793A",y.dataset.work=Object.keys(r)[s],y.style.background=t.background,y.replaceChildren(n)}function m(e){l!=="demo"&&(f=l==="index");let t=l==="demo";s=(e+d.length)%d.length;let n=d[s];t||C("demo"),p.querySelector(".tag").textContent=n.category,p.querySelector("h3").textContent=n.name,p.querySelector("h4").textContent=n.tagline,p.querySelector("p").textContent=n.description,p.querySelector("a").href=T(n.href),p.querySelector("a").firstChild.textContent=n===r.uipicks?"\u4F53\u9A8C\u5B98\u7F51":"\u6253\u5F00\u4EA7\u54C1\u9875\u9762",_.textContent=E(s)+" / "+E(d.length-1),o("#panel-title").textContent=n.name+" \u6F14\u793A",o(".replay").hidden=n===r.mindmap;let g=n===r.timeglow&&!t&&!f?[...document.querySelectorAll(".hour-steps button")].findIndex(w=>w.getAttribute("aria-pressed")==="true"):-1;R(g),t&&k()&&a.fromTo([p,y],{opacity:.35},{opacity:1,duration:.4,overwrite:!0})}for(let[e,t]of d.entries()){let n=t===r.uipicks,c=document.createElement(n?"a":"button");c.className="work",c.innerHTML=`<span>${E(e)}</span>${t.name}<small>${t.task}${n?" \xB7 \u5B98\u7F51":""}</small><svg aria-hidden="true"><use href="#${n?"up-right":"arrow"}"/></svg>`,c.onfocus=c.onpointerenter=()=>O(e),n?(c.href=t.href,c.target="_blank",c.rel="noopener"):c.onclick=()=>m(e),o(".works").append(c)}let U=()=>{f&&l!=="index"?S(l==="demo"):$()};function $(){i.close(),j()}function j(){i.open||!l||(y.replaceChildren(),l="",f=!1,a?.killTweensOf(i),i.style.removeProperty("clip-path"),h(!1))}i.addEventListener("close",j),i.addEventListener("cancel",e=>{e.preventDefault(),U()}),i.addEventListener("keydown",e=>{l==="demo"&&(e.key==="ArrowLeft"&&m(s-1),e.key==="ArrowRight"&&m(s+1))}),o(".dismiss").onclick=$,o(".return").onclick=U,o(".next").onclick=()=>m(s+1),o(".prev").onclick=()=>m(s-1),o(".replay").onclick=()=>R();for(let e of document.querySelectorAll("[data-demo]"))e.onclick=()=>m(+e.dataset.demo);for(let e of document.querySelectorAll("[data-panel]"))e.onclick=()=>{e.dataset.panel==="index"?S():(f=l==="index",C("about"))};let u=o("#admission");o(".ticket-velvet").src=o(".tables img:last-child").src;let q=!1;function I(){!q||u.open||(q=!1,i.open||h(!1))}function L(){u.open&&(u.close(),I())}function M(){u.open||i.open||(u.showModal(),q=!0,h(!0))}function G(e,t,n){a=e,k=n,h=t,i.open&&h(!0);let c=o(".third-arch"),g=!1;c.closest(".live").addEventListener("pointerdown",w=>{g=w.pointerType==="touch"&&!c.contains(w.target)}),c.onclick=w=>{w.detail&&g||M()}}return o(".ticket-close").onclick=o(".back-to-map").onclick=L,u.onclick=e=>{e.target===u&&L()},u.addEventListener("close",I),window.addEventListener("hashchange",L),{showIndex:S,showDemo:m,showTicket:M,connect:G}}var J={uipicks:{task:"\u627E\u8BBE\u8BA1\u53C2\u8003",next:"\u770B\u5979\u6536\u85CF\u8BBE\u8BA1\u53C2\u8003"},repaste:{task:"\u627E\u56DE\u590D\u5236\u8BB0\u5F55",next:"\u770B\u4ED6\u627E\u56DE\u5730\u5740"},wtd:{task:"\u7BA1\u7406\u684C\u9762\u5F85\u529E",next:"\u8BD5\u7740\u52FE\u6389\u5F85\u529E"},timeglow:{task:"\u7EDF\u8BA1\u5E94\u7528\u7528\u65F6",next:"\u67E5\u770B\u7528\u65F6\u660E\u7EC6"},readless:{task:"\u6717\u8BFB\u9009\u4E2D\u6587\u5B57",next:"\u4F53\u9A8C\u9009\u6587\u6717\u8BFB"},mindmap:{task:"\u6587\u6863\u8F6C\u5BFC\u56FE",next:"\u770B\u8BAE\u4E8B\u5F55\u53D8\u6210\u5BFC\u56FE"}};function D(r){return Object.fromEntries(Object.entries(J).map(([a,k])=>[a,{...r[a],...k}]))}var A=D(productCatalog),K=N(A),v=document.querySelector(".front-lower p span"),F=v.textContent,x=null;function H(r){x!==null&&r.target.closest("[data-panel], .brand")&&(x=null,v.textContent=F)}function Q(){return document.removeEventListener("click",H,!0),x!==null&&(v.textContent=F),x}document.addEventListener("click",H,!0);for(let r of document.querySelectorAll(".front [data-go]"))r.onclick=()=>{x=Number(r.dataset.go),v.textContent="\u6B63\u5728\u8F7D\u5165 "+Object.values(A)[x/2].name+" \u7684\u6545\u4E8B\u2026"};window.atelierNavigation={catalog:A,panels:K,takeSelection:Q};})();
+</script>
 </body>
 </html>

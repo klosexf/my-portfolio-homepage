@@ -1,4 +1,4 @@
-import { clipboard, todo, taskExample, manuscript } from './story.js'
+import { clipboard, todo, manuscript } from './story.js'
 import { finalChapters } from './final-chapters.js'
 import { installPicks } from './picks.js'
 import repaste from '../../embed-repaste.html'
@@ -118,10 +118,6 @@ const playerSources = {
     @media(max-width:900px){.stage{scale:1.18}}
   `,
   ),
-  wtd: compose(
-    taskExample(widget),
-    '.wg-wrap{opacity:1;transform:none}.widget{box-shadow:0 9px 23px #55361336,0 1px 4px #402f1c1a}',
-  ),
 }
 // Keep the native Timeglow buttons, reminder and statistics fully interactive.
 function connectClock() {
@@ -214,13 +210,14 @@ export function installPerformances(catalog, open, canMove) {
   let picks
   let done = false,
     task,
-    taskDemo
+    resetTask
   function syncTask() {
+    resetTask.disabled = !done
     task.setAttribute('aria-checked', String(done))
     frame?.contentWindow?.postMessage({ atelierDone: done }, '*')
   }
   window.addEventListener('message', (e) => {
-    if (current !== 2 || manual || e.source !== frame?.contentWindow) return
+    if (current !== 2 || e.source !== frame?.contentWindow) return
     const bounds = e.data?.atelierTask
     if (!Array.isArray(bounds) || bounds.length !== 4 || !bounds.every(Number.isFinite)) return
     const [left, top, width, height] = bounds.map((x) => x * 100 + '%')
@@ -261,8 +258,7 @@ export function installPerformances(catalog, open, canMove) {
     frame.setAttribute('sandbox', 'allow-scripts')
     frame.setAttribute('scrolling', 'no')
     task.hidden = true
-    taskDemo.hidden = i !== 2 || user
-    let source = playerSources[i === 2 && !user ? 'task' : info.key]
+    let source = playerSources[i === 2 ? 'task' : info.key]
     if (user && !canMove())
       source = source.replace(
         /(?:window\.)?matchMedia\(["']\(prefers-reduced-motion: reduce\)["']\).matches/g,
@@ -295,14 +291,17 @@ export function installPerformances(catalog, open, canMove) {
       <div class="specimen">
         <div class="live" inert></div>
         <div class="deck" role="group" aria-label="${item.name} 演示控制">
-          <button class="playback circle" aria-label="暂停演示"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>
-          <button class="restart" title="重新演示" aria-label="重新演示"><svg><use href="#redo"/></svg></button>
+          ${i < 2 ? '<button class="playback circle" aria-label="暂停演示"><svg><use href="#pause"/></svg><svg><use href="#play"/></svg></button>' : ''}
+          ${i === 5 ? '<button class="view-letter">查看议事录</button>' : ''}
+          ${i !== 3 ? '<button class="restart" title="重新演示" aria-label="重新演示"><svg><use href="#redo"/></svg></button>' : ''}
           <span></span>
           ${isPicks
             ? `<a class="enlarge" href="${href}" target="_blank" rel="noopener" aria-label="体验官网（在新标签页打开 UIpicks）">体验官网<svg><use href="#up-right"/></svg></a>`
-            : `<button class="enlarge" aria-label="放大查看 ${item.name} 演示">放大演示<svg><use href="#expand"/></svg></button>`}
+            : `<button class="enlarge" aria-label="观看 ${item.name} 完整演示">完整演示<svg aria-hidden="true"><use href="#play"/></svg></button>`}
         </div>
       </div>`
+    if (!isPicks)
+      panel.querySelector('.enlarge').onclick = () => open(Object.keys(catalog).indexOf(info.key))
     if (i === 2) {
       task = document.createElement('button')
       task.className = 'story-task'
@@ -316,18 +315,20 @@ export function installPerformances(catalog, open, canMove) {
       }
       panel.querySelector('.live').removeAttribute('inert')
       panel.querySelector('.live').append(task)
-      taskDemo = document.createElement('button')
-      taskDemo.className = 'task-demo'
-      taskDemo.textContent = '播放演示'
-      taskDemo.onclick = () => show(2, true)
-      panel.querySelector('.deck').prepend(taskDemo)
+      resetTask = panel.querySelector('.restart')
+      resetTask.title = '重置待办'
+      resetTask.setAttribute('aria-label', resetTask.title)
+      resetTask.disabled = true
+      resetTask.onclick = () => {
+        done = false
+        syncTask()
+      }
+      continue
     }
     if (i === 3) {
       const screen = panel.querySelector('.live')
       screen.inert = false
       const bar = panel.querySelector('.deck')
-      bar.querySelector('.playback').remove()
-      bar.querySelector('.restart').remove()
       const strip = document.createElement('div')
       strip.className = 'hour-steps'
       for (const [n, label] of ['书签', '概览', '提醒', '统计'].entries()) {
@@ -339,21 +340,15 @@ export function installPerformances(catalog, open, canMove) {
         strip.append(button)
       }
       bar.prepend(strip)
-      bar.querySelector('.enlarge').onclick = () => open(Object.keys(catalog).indexOf(info.key))
       continue
     }
     if (i>=4) {
       panel.querySelector('.live').inert=false
-      const enlarge = panel.querySelector('.enlarge')
       if (info.key === 'mindmap') {
         const model = panel.querySelector('.turn')
         model.innerHTML = '<span class="model-arch" aria-hidden="true"><svg><use href="#spark"/></svg></span>'
         model.title = '轻点星光走进第三道门，拖动可旋转拱廊'
-        // This opens the separate product walkthrough, not a zoomed copy of the map.
-        enlarge.firstChild.textContent = '完整演示'
-        enlarge.setAttribute('aria-label', '观看 MindMap AI 完整产品演示')
       }
-      enlarge.onclick=()=>open(Object.keys(catalog).indexOf(info.key))
       continue
     }
     if (isPicks) {
@@ -365,11 +360,7 @@ export function installPerformances(catalog, open, canMove) {
       paused = !paused
       sync()
     }
-    panel.querySelector('.restart').onclick = () => {
-      if (i === 2) done = false
-      show(i, i !== 2)
-    }
-    panel.querySelector('.enlarge').onclick = () => open(Object.keys(catalog).indexOf(info.key))
+    panel.querySelector('.restart').onclick = () => show(i, true)
   }
   document.addEventListener('visibilitychange', sync)
   const ending=finalChapters(canMove)

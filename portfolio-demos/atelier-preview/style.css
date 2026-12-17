@@ -1021,6 +1021,7 @@ dialog::backdrop {
     margin-top: 9px;
   }
   .player {
+    width: 100%;
     aspect-ratio: 1.35;
     max-height: 42svh;
   }
@@ -2170,12 +2171,11 @@ body.exhibit .stage::after {
   background: #e6aa3922;
   box-shadow: 0 0 0 1px #a3793b44;
 }
-.task-demo {
-  font-weight: 600;
+.deck .restart:disabled {
+  cursor: default;
+  opacity: .55;
 }
-.garden .specimen:has(.story-task:not([hidden])) .deck .playback {
-  display: none;
-}
+.deck .restart:disabled svg { transform: none }
 
 /* The print aligns to the first cover before revealing the original site. */
 .flying-print {
@@ -2857,7 +2857,8 @@ body:not(.rendering) .speaker-touch[aria-pressed='true'] {
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 2cqw;
   padding: 3.4cqw 5.6cqw;
   overflow: auto;
   color: #27304b;
@@ -2881,18 +2882,10 @@ body:not(.rendering) .speaker-touch[aria-pressed='true'] {
   grid-template-columns: max-content 1fr;
   gap: 1.65cqw 3cqw;
   margin: 1.6cqw 0;
-  font: 500 2.68cqw/1.45 'PingFang SC', sans-serif;
+  font: 500 2.9cqw/1.45 'PingFang SC', sans-serif;
 }
 .plan-source dt {font-weight: 650; color: #805733}
 .plan-source dd {margin: 0}
-.plan-source button {
-  align-self: flex-start;
-  border-radius: 1.3cqw;
-  padding: .5em 1.1em;
-  background: #333c65;
-  color: white;
-  font-size: 2.4cqw;
-}
 @media (max-aspect-ratio: 1/1) {
   .listeners .copy,
   .council .copy {
@@ -3396,7 +3389,6 @@ body:not(.rendering) .survey {display:none}
 }
 @media (max-width:760px) {
   .mast:has(.work-title:not([hidden])) .owner {display:none}
-  .mast:has(.work-title:not([hidden])) .index-label span,
   .mast:has(.work-title:not([hidden])) sup {display:none}
   .mast:has(.work-title:not([hidden])) .grid-icon {display:block;width:15px;height:15px}
   .mast:has(.work-title:not([hidden])) .about {display:none}
@@ -3413,4 +3405,20 @@ body:not(.rendering) .survey {display:none}
   .work small {font-size:clamp(12px,3.55vw,16px)}
   .work {gap:2.5vw}
   .front-lower button i {font-size:clamp(11px,3.38vw,15px)}
+}
+
+@media (max-width: 760px) {
+  .mast .work-title { position: static; transform: none }
+  #demo-page .player {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    max-height: 56svh;
+  }
+  #demo-page { gap: 3svh; padding-block: 3svh }
+}
+
+@media (max-width: 350px) {
+  .mast:has(.work-title:not([hidden])) .grid-icon { display: none }
+  .mast .work-title { gap: .4em; letter-spacing: .025em }
+  .work-title span::before { margin-right: .4em }
 }

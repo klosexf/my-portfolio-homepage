@@ -1,0 +1,95 @@
+.nav-links button.nav-cta {
+  border: 0;
+  font: 14px var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+html:has(#map-example[open]) { overflow: hidden }
+#map-example {
+  margin: auto;
+  width: min(800px, 94vw);
+  max-height: 92dvh;
+  border: 1px solid var(--line);
+  padding: clamp(18px, 4vw, 36px);
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 25px 100px #29160a30;
+  overscroll-behavior: contain;
+}
+#map-example::backdrop { background: #281b1090 }
+#map-example :is(.example-header, .example-footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#map-example h2 { font: 700 22px var(--serif) }
+#map-example button {
+  border: none;
+  background: transparent;
+  color: var(--terra-deep);
+  cursor: pointer;
+  font: 600 14px var(--sans);
+  min-height: 40px;
+  white-space: nowrap;
+}
+#map-example button:disabled { color: var(--ink-faint); cursor: default }
+#map-example .example-header button { font: 26px var(--sans); width: 40px; color: var(--ink) }
+#map-example p, #map-example .example-footer { font-size: 14px; color: var(--ink-soft) }
+#map-example .example-footer { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 12px }
+#map-example h3 {
+  width: fit-content;
+  margin: 28px auto 0;
+  padding: 11px 20px;
+  font: 600 18px var(--serif);
+  border-radius: 12px;
+  color: var(--card);
+  background: var(--ink);
+}
+#map-example .branches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 4%;
+  background: linear-gradient(var(--line),var(--line)) center top / 2px 25px no-repeat;
+}
+#map-example .branches::before {
+  content: '';
+  position: absolute;
+  inset: 24px 15.33% auto;
+  border-top: 2px solid var(--line);
+}
+#map-example details {
+  --branch: var(--terra-deep);
+  margin-top: 24px;
+  padding-top: 22px;
+  background: linear-gradient(var(--line),var(--line)) center / 2px 100% no-repeat;
+}
+#map-example details:nth-child(2) { --branch: #526641 }
+#map-example details:nth-child(3) { --branch: #385a73 }
+#map-example summary, #map-example input {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--card);
+  font: 16px var(--sans);
+  padding: 10px 5px;
+}
+#map-example summary { cursor: pointer; font-weight: 600; color: var(--branch); border-color: currentColor }
+#map-example input { display: block; width: 100%; margin-top: 14px }
+#map-example input:focus { outline: 2px solid var(--branch) }
+@media (max-width: 680px) {
+  #map-example h3 { margin: 18px 0 0; font-size: 16px }
+  #map-example .branches { display: block; background: none; margin-left: 10px; border-left: 2px solid var(--line) }
+  #map-example .branches::before { display: none }
+  #map-example details { margin: 0 0 0 16px; padding-top: 12px; position: relative; background: none }
+  #map-example details::before { content: ''; position: absolute; top: 33px; left: -16px; width: 16px; border-top: 2px solid var(--line) }
+  #map-example input { margin: 7px 0 0 auto; width: 92%; padding: 7px 5px }
+  #map-example .example-footer { font-size: 12px; margin-top: 16px }
+}
+@media (max-width: 365px) {
+  .nav-links button.nav-cta { padding-inline: 12px; font-size: 13px }
+  nav:has([data-map-example]) { padding-inline: 12px }
+}

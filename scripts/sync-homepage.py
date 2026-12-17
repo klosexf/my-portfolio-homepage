@@ -30,7 +30,14 @@ def homepage():
         digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:10]
         return f'"{asset.as_posix()}?v={digest}"'
 
-    return re.sub(r'"(style\.css|atelier\.js|\.\./gallery/products\.js)(?:\?v=[^"]*)?"', version, page)
+    # The small directory runs as soon as its HTML is parsed, independently
+    # of the deferred rendering bundle and the paintings.
+    page = re.sub(r'  <script defer [^>]*src="(?:\.\./gallery/products|navigation)\.js[^"]*"></script>\n', '', page)
+    page = re.sub(r'"(style\.css|atelier\.js)(?:\?v=[^"]*)?"', version, page)
+    directory = (ROOT / 'portfolio-demos/gallery/products.js').read_text()
+    directory += '\n;' + (ROOT / ATELIER / 'navigation.js').read_text()
+    inline = '<script>' + directory.replace('</script', r'<\/script') + '</script>\n'
+    return page.replace('</body>', inline + '</body>')
 
 
 def redirect(base):

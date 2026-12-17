@@ -12,16 +12,17 @@
   <link rel="preload" href="art/inventor.jpg" as="image" fetchpriority="high">
   <link rel="preload" href="art/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=folio55">
-  <script defer src="../gallery/products.js"></script>
-  <script defer src="atelier.js?v=folio56"></script>
+  <link rel="stylesheet" href="style.css?v=folio57">
+  <script defer fetchpriority="high" src="../gallery/products.js"></script>
+  <script defer fetchpriority="high" src="navigation.js?v=folio57"></script>
+  <script defer fetchpriority="high" src="atelier.js?v=folio57"></script>
 </head>
 <body class="at-cover">
 <div hidden aria-hidden="true" id="print-atlases">
-  <img src="art/craft.jpg" alt="" decoding="async">
-  <img src="art/elements.jpg" alt="" decoding="async">
-  <img src="art/memory.jpg" alt="" decoding="async">
-  <img src="art/light.jpg" alt="" decoding="async">
+  <img src="art/craft.jpg" alt="" decoding="async" loading="lazy" fetchpriority="low">
+  <img src="art/elements.jpg" alt="" decoding="async" loading="lazy" fetchpriority="low">
+  <img src="art/memory.jpg" alt="" decoding="async" loading="lazy" fetchpriority="low">
+  <img src="art/light.jpg" alt="" decoding="async" loading="lazy" fetchpriority="low">
 </div>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -37,17 +38,17 @@
   </defs>
 </svg>
 <div class="stage" aria-hidden="true">
-  <div class="pictures"><img src="art/inventor.jpg" alt="" fetchpriority="high"><img src="art/archivist.jpg" alt=""><img src="art/coder.jpg" alt=""><img src="art/hours.jpg" alt=""><img src="art/proofs.jpg" alt="左侧女士听看展邀请，右侧女士戴着 Apple Vision Pro 抬手寻找画廊入口，桌上有智能音箱与耳机盒"><img src="art/council.jpg" alt="宫廷里，众人一起查看水边画廊的三道拱门"></div>
-  <div class="tables"><img src="art/music.jpg" alt=""><img src="art/atlas.jpg" alt=""><img src="art/keyboard.jpg" alt=""><img src="art/workshop.jpg" alt=""><img src="art/vellum.jpg" alt=""><img src="art/damask.jpg" alt=""></div>
+  <div class="pictures"><img src="art/inventor.jpg" alt="" fetchpriority="high"><img src="art/archivist.jpg" alt="" fetchpriority="low"><img src="art/coder.jpg" alt="" fetchpriority="low"><img src="art/hours.jpg" alt="" fetchpriority="low"><img src="art/proofs.jpg" alt="左侧女士听看展邀请，右侧女士戴着 Apple Vision Pro 抬手寻找画廊入口，桌上有智能音箱与耳机盒"><img src="art/council.jpg" alt="宫廷里，众人一起查看水边画廊的三道拱门"></div>
+  <div class="tables"><img src="art/music.jpg" alt="" fetchpriority="low"><img src="art/atlas.jpg" alt="" fetchpriority="low"><img src="art/keyboard.jpg" alt="" fetchpriority="low"><img src="art/workshop.jpg" alt="" fetchpriority="low"><img src="art/vellum.jpg" alt="" fetchpriority="low"><img src="art/damask.jpg" alt="" fetchpriority="low"></div>
   <div class="front-art">
-    <img data-plate src="art/valley.jpg" alt="">
-    <img data-plate src="art/overture.jpg" alt="" hidden>
-    <img data-plate src="art/velvet.jpg" alt="" hidden>
+    <img data-plate src="art/valley.jpg" alt="" fetchpriority="low">
+    <img data-plate src="art/overture.jpg" alt="" hidden loading="lazy" fetchpriority="low">
+    <img data-plate src="art/velvet.jpg" alt="" hidden loading="lazy" fetchpriority="low">
     <img src="art/handoff.jpg" alt="" fetchpriority="high">
   </div>
-  <img hidden id="loggia" src="art/loggia.jpg" alt="">
-  <img hidden id="brocade" src="art/brocade.jpg" alt="">
-  <img hidden id="lining" src="art/lining.jpg" alt="">
+  <img hidden id="loggia" loading="lazy" src="art/loggia.jpg" alt="" fetchpriority="low">
+  <img hidden id="brocade" loading="lazy" src="art/brocade.jpg" alt="" fetchpriority="low">
+  <img hidden id="lining" loading="lazy" src="art/lining.jpg" alt="" fetchpriority="low">
   <canvas id="paint"></canvas>
   <div class="shade"></div>
 </div>
@@ -56,7 +57,7 @@
   <div class="work-title" hidden aria-hidden="true"><b></b><span></span></div>
   <nav aria-label="主导航">
     <button class="text-button about" data-panel="about">关于我<svg><use href="#up-right"/></svg></button>
-    <button class="text-button" aria-label="作品目录" data-panel="index"><svg class="grid-icon"><use href="#grid"/></svg><span class="index-label"><span>作品</span>目录</span><sup>06</sup></button>
+    <button class="text-button" aria-label="快速体验" data-panel="index"><svg class="grid-icon"><use href="#grid"/></svg><span class="index-label">快速体验</span><sup>06</sup></button>
   </nav>
 </header>
 <main id="tour">
@@ -64,14 +65,14 @@
     <div class="front-frame">
       <h2 lang="en">The<br>Digital<br>Atelier<span class="folio-name" lang="zh-CN">日常发明室</span></h2>
       <div class="front-lower">
-        <p><span>画里的人，用上了我做的六款工具。</span></p>
+        <p role="status"><span>画里的人，用上了我做的六款工具。</span></p>
         <nav aria-label="按作品进入">
-          <button data-go="0"><span>UIpicks</span><i>I</i></button>
-          <button data-go="2"><span>Repaste</span><i>II</i></button>
-          <button data-go="4"><span>WidgetToDo</span><i>III</i></button>
-          <button data-go="6"><span>Timeglow</span><i>IV</i></button>
-          <button data-go="8"><span>Readless</span><i>V</i></button>
-          <button data-go="10"><span>MindMap AI</span><i>VI</i></button>
+          <button data-go="0"><span>UIpicks</span><i>找设计参考</i></button>
+          <button data-go="2"><span>Repaste</span><i>找回复制记录</i></button>
+          <button data-go="4"><span>WidgetToDo</span><i>管理桌面待办</i></button>
+          <button data-go="6"><span>Timeglow</span><i>统计应用用时</i></button>
+          <button data-go="8"><span>Readless</span><i>朗读选中文字</i></button>
+          <button data-go="10"><span>MindMap AI</span><i>文档转导图</i></button>
         </nav>
       </div>
     </div>
@@ -196,7 +197,7 @@
       <span class="edition-mark">XIAOFENG &nbsp; / &nbsp; MMXXVI</span>
       <button class="circle dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
     </header>
-    <h2 class="sr" id="panel-title">作品目录</h2>
+    <h2 class="sr" id="panel-title">快速体验</h2>
     <div id="index-page" class="panel" hidden>
       <div class="listing">
         <div class="tag"><b></b>我做的六款工具</div>

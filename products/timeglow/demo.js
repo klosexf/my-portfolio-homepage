@@ -120,7 +120,11 @@
     document.addEventListener('visibilitychange',schedule);
     reduced.addEventListener('change',e=>{if(e.matches)setPlaying(false);});
     const controller={go(n){render(n);setPlaying(false);},pause(){setPlaying(false);}};
-    controllers.set(el.id,controller);render(0);schedule();
+    controllers.set(el.id,controller);
+    const initial = el.id === 'portfolio-demo' && !isManual
+      ? Number(new URLSearchParams(location.search).get('step')) : 0;
+    render([0,1,2,3].includes(initial) ? initial : 0);
+    schedule();
   }
   document.querySelectorAll('[data-demo]').forEach(mountDemo);
   document.querySelectorAll('[data-reminder-feature]').forEach((el,index)=>{
@@ -189,9 +193,6 @@
     target?.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'center'});
     controllers.get(btn.dataset.showDemo)?.go(Number(btn.dataset.showStep ?? 1));
   }));
-  document.querySelectorAll('[data-availability]').forEach(btn=>btn.addEventListener('click',()=>document.querySelector('.availability').showModal()));
-  document.querySelectorAll('[data-close-dialog]').forEach(btn=>btn.addEventListener('click',()=>btn.closest('dialog').close()));
-  document.querySelectorAll('.availability').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
   document.querySelectorAll('[data-theme-toggle]').forEach(btn=>btn.addEventListener('click',()=>{
     const body=document.body;body.dataset.theme=body.dataset.theme==='dark'?'light':'dark';
     btn.setAttribute('aria-label',body.dataset.theme==='dark'?'切换浅色外观':'切换深色外观');

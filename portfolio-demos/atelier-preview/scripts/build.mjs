@@ -83,3 +83,12 @@ await build({
     },
   ],
 })
+
+await build({
+  entryPoints: ['src/navigation.js'],
+  outfile: 'navigation.js',
+  bundle: true,
+  minify: true,
+  format: 'iife',
+  target: 'es2020',
+})

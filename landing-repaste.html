@@ -85,7 +85,7 @@ body::after{
 .btn-sm{ padding:7px 14px; font-size:13px; border-radius:9px; }
 
 /* ---------- Hero ---------- */
-.hero{ padding:88px 0 30px; text-align:center; position:relative; }
+.hero{ padding:88px 0 30px; text-align:center; position:relative; overflow-x:clip; }
 .hero::before{ /* 顶部氛围 */
   content:''; position:absolute; top:-200px; left:50%; transform:translateX(-50%);
   width:1100px; height:560px; pointer-events:none;
@@ -524,7 +524,7 @@ h2{ font-size:clamp(26px,3.4vw,38px); font-weight:720; color:var(--fgs); letter-
 .dl .sec-sub{ margin-left:auto; margin-right:auto; }
 .dl-cta{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:6px; }
 .code-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:44px; text-align:left; }
-.codecard{ background:#0A0A10; border:1px solid rgba(255,255,255,.07); border-radius:16px; padding:20px 22px; }
+.codecard{ min-width:0; background:#0A0A10; border:1px solid rgba(255,255,255,.07); border-radius:16px; padding:20px 22px; }
 .codecard h4{ font-size:13.5px; font-weight:600; color:var(--fg); margin-bottom:4px; }
 .codecard .cd{ font-size:11.5px; color:var(--mut2); margin-bottom:14px; }
 .codecard pre{
@@ -561,6 +561,7 @@ footer .mit{ width:100%; font-family:var(--mono); font-size:11px; color:#5c637a;
   .priv{ grid-template-columns:1fr; gap:36px; }
   .code-grid{ grid-template-columns:1fr; }
   .nav-links{ display:none; }
+  .nav-cta{ margin-left:auto; }
 }
 @media (max-width: 620px){
   .b3{ grid-column:span 12; }
@@ -568,6 +569,10 @@ footer .mit{ width:100%; font-family:var(--mono); font-size:11px; color:#5c637a;
   .stats{ grid-template-columns:1fr 1fr; }
   .hero{ padding-top:64px; }
   section{ padding-top:80px; }
+}
+@media (max-width: 380px){
+  .nav .brand span:not(.mark){ display:none; }
+  .wrap{ padding-inline:20px; }
 }
 @media (prefers-reduced-motion: reduce){
   .rv{ opacity:1; transform:none; transition:none; }
@@ -591,7 +596,7 @@ footer .mit{ width:100%; font-family:var(--mono); font-size:11px; color:#5c637a;
       <a href="#privacy">隐私</a>
       <a href="#download">下载</a>
     </nav>
-    <a class="btn btn-pri btn-sm nav-cta" href="https://github.com/klosexf/Repaste/releases">免费下载</a>
+    <a class="btn btn-pri btn-sm nav-cta" href="https://github.com/klosexf/Repaste/releases/download/v0.7.0/Repaste-V0.7.0.dmg">免费下载</a>
   </div>
 </header>
 
@@ -605,7 +610,7 @@ footer .mit{ width:100%; font-family:var(--mono); font-size:11px; color:#5c637a;
       <b>⌥⇧V</b> 随时居中呼出，常用内容沉淀为模板组。数据只存本机，<b>零系统权限</b>。
     </p>
     <div class="hero-cta">
-      <a class="btn btn-pri" href="https://github.com/klosexf/Repaste/releases">免费下载</a>
+      <a class="btn btn-pri" href="https://github.com/klosexf/Repaste/releases/download/v0.7.0/Repaste-V0.7.0.dmg">免费下载</a>
       <a class="btn btn-sec" href="https://github.com/klosexf/Repaste" target="_blank" rel="noopener">GitHub 仓库 →</a>
     </div>
     <p class="hero-note">macOS 15.0 及以上 · 无需任何系统权限 · 零第三方依赖</p>
@@ -953,9 +958,9 @@ footer .mit{ width:100%; font-family:var(--mono); font-size:11px; color:#5c637a;
     <div class="sec-head rv">
       <div class="sec-eyebrow">04 — 下载</div>
       <h2>把鼠标滑到刘海，试一试。</h2>
-      <p class="sec-sub">V0.2 · macOS 15.0+ · 约 2 MB · MIT 开源。下载后拖入「应用程序」即可。</p>
+      <p class="sec-sub">v0.7.0 · macOS 15.0+ · 约 3.3 MB · MIT 开源。下载后拖入「应用程序」即可。</p>
       <div class="dl-cta">
-        <a class="btn btn-pri" href="https://github.com/klosexf/Repaste/releases">免费下载</a>
+        <a class="btn btn-pri" href="https://github.com/klosexf/Repaste/releases/download/v0.7.0/Repaste-V0.7.0.dmg">免费下载</a>
         <a class="btn btn-sec" href="https://github.com/klosexf/Repaste/releases" target="_blank" rel="noopener">全部版本 →</a>
       </div>
     </div>

@@ -44,8 +44,6 @@ function reading(canMove) {
     rate = page.querySelector('.speed')
   const sentences = [...page.querySelectorAll('[data-line]')]
   const restart = $('.vellum .restart')
-  const deck = $('.vellum .playback')
-  deck.className = 'read-voice'
   let where = 0,
     owner = '',
     quiet = 0,
@@ -63,13 +61,8 @@ function reading(canMove) {
     if (play.dataset.on !== String(on)) {
       play.dataset.on = String(on)
       play.querySelector('use').setAttribute('href', on ? '#pause' : '#play')
-      button(play, on ? '暂停朗读' : '朗读看展邀请函')
-      deck.textContent = on
-        ? '暂停朗读'
-        : seconds > 0 && owner === 'document' && !audio.ended && seconds < duration
-          ? '继续朗读'
-          : '听这封信'
-      button(deck, deck.textContent)
+      const resumable = seconds > 0 && owner === 'document' && !audio.ended && seconds < duration
+      button(play, on ? '暂停朗读' : resumable ? '继续朗读' : '朗读看展邀请函')
     }
     const heard = running && owner === 'seal'
     seal.setAttribute('aria-pressed', String(heard))
@@ -91,13 +84,13 @@ function reading(canMove) {
     owner = from
     if (owner === 'document') preview = false
     audio.play().catch(() => {
-      if (owner === 'document') deck.textContent = '点击重试'
+      if (owner === 'document') button(play, '朗读失败，点击重试')
     })
   }
   for (const name of ['timeupdate', 'ended', 'play', 'pause']) audio.addEventListener(name, render)
   render()
   speaker.onclick = seal.onclick = () => listen('seal')
-  play.onclick = deck.onclick = () => listen('document')
+  play.onclick = () => listen('document')
   restart.onclick = () => listen('document', 0)
   button(restart, '从头朗读')
   sentences.forEach((el, i) => {
@@ -174,15 +167,13 @@ export function finalChapters(canMove) {
         <dt>财政大臣</dt><dd>若是免了门票，增派卫兵、添置灯火的钱从哪儿出？</dd>
         <dt>国王</dt><dd>开门吧。让全城人免费看画，费用从王室金库拨。前两道门迎接市民，受邀者走第三道门。</dd>
       </dl>
-      <button>生成示例导图</button>
     </div>`
   const canvas = live.querySelector('canvas')
   const sketch = plan(canvas)
   const glass = document.createElement('canvas')
   const night = plan(glass, sketch.data)
   const view = live.querySelector('.plan-source')
-  const stage = $('.damask .playback')
-  stage.className = 'view-letter'
+  const stage = $('.damask .view-letter')
   const restore = $('.damask .restart')
   const arches = live.querySelector('.plan-arches')
   let hintTimer
@@ -291,6 +282,8 @@ export function finalChapters(canMove) {
     return items
   })
   function refresh() {
+    restore.hidden = !view.hidden
+    restore.disabled = open.every(Boolean) && leaves.every((text, i) => sketch.data[i] === text)
     arches.hidden = !view.hidden
     stage.textContent = view.hidden ? '查看议事录' : '返回导图'
     button(stage, stage.textContent)
@@ -306,7 +299,7 @@ export function finalChapters(canMove) {
     view.hidden = !view.hidden
     refresh()
   }
-  restore.onclick = view.querySelector('button').onclick = () => {
+  restore.onclick = () => {
     view.hidden = true
     open.fill(true)
     sketch.data.splice(0, 3, ...leaves)
@@ -314,7 +307,8 @@ export function finalChapters(canMove) {
     refresh()
     tween('build', 1, 1.35)
   }
-  button(restore, '还原并重新生成示例导图')
+  restore.append('重置示例')
+  button(restore, '重置示例')
   refresh()
   return {
     canvas,

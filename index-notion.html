@@ -990,7 +990,7 @@
   .plain h1 .hl,.plain .feat-row::after{animation:none;transition:none}
 
   @media (max-width:1080px){
-    .hero-grid{grid-template-columns:1fr;padding-top:120px;gap:56px}
+    .hero-grid{grid-template-columns:minmax(0,1fr);padding-top:120px;gap:56px}
     .stage{height:620px;transform:scale(.94);transform-origin:top center}
     h1{font-size:clamp(34px,6.4vw,46px);font-size:clamp(28px,9.2cqw,46px)}
     .steps{grid-template-columns:1fr;gap:44px}
@@ -1006,6 +1006,13 @@
     .anno-drag{display:none}
     .scroll-hint{display:none}
     section{padding:80px 22px}
+  }
+  @media (max-width:385px){
+    .hero-grid{padding-inline:16px}
+    .hero-copy h1{font-size:9.1cqw}
+    .hero-copy .cta-row{gap:8px}
+    .hero-copy :is(.btn-primary,.btn-ghost){padding-inline:12px;font-size:14px}
+    .hero-meta{gap:10px;font-size:11px}
   }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -1032,7 +1039,6 @@
     </a>
     <a class="mb-item" href="#how">交互</a>
     <a class="mb-item" href="#features">功能</a>
-    <a class="mb-item" href="#download">下载</a>
     <div class="mb-right">
       <span class="mb-status" id="mbStatus"><span class="ok">✓</span><span class="ring"></span></span>
       <a class="mb-dl" href="#download">⤓ 下载</a>
@@ -1049,7 +1055,7 @@
         一个常驻桌面的 Notion 悬浮窗：看今日待办、勾完成任务、写当日日记，<b>改动实时同步回 Notion</b>。不开浏览器，不切客户端；复杂编辑时，一键跳回 Notion。
       </p>
       <div class="cta-row">
-        <a class="btn-primary" href="https://github.com/klosexf/WidgetToDo/releases" target="_blank" rel="noopener">
+        <a class="btn-primary" href="https://github.com/klosexf/WidgetToDo/releases/latest/download/WidgetToDo.dmg">
           <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 19h16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           免费下载 macOS 版
         </a>
@@ -1309,7 +1315,7 @@
     <div class="dl-cta">
       <span class="halo"></span>
       <div class="cta-row" style="justify-content:center">
-      <a class="btn-primary" href="https://github.com/klosexf/WidgetToDo/releases" target="_blank" rel="noopener">
+      <a class="btn-primary" href="https://github.com/klosexf/WidgetToDo/releases/latest/download/WidgetToDo.dmg">
         <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 19h16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         下载 WidgetToDo
       </a>
