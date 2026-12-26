@@ -39,9 +39,12 @@ class Resources(HTMLParser):
         attrs = dict(attrs)
         if tag == 'base':
             raise ValueError('Canonical homepage and demos must not change the resource base.')
-        if 'srcset' in attrs:
-            for candidate in attrs['srcset'].split(','):
+        srcset = attrs.get('srcset') or attrs.get('data-srcset')
+        if srcset:
+            for candidate in srcset.split(','):
                 reference(candidate.strip().split()[0], self.owner)
+        if tag == 'img' and attrs.get('data-src', '').endswith('.jpg'):
+            reference(attrs['data-src'], self.owner)
         for key in ['src', 'href']:
             if key in attrs:
                 reference(attrs[key], self.owner, follow=tag != 'a')
@@ -64,6 +67,8 @@ def object_literal(path):
 
 
 inspect(ROOT / 'index.html')
+for path in ('timeglow-demo.html', 'art/letter.m4a'):
+    reference('portfolio-demos/atelier-preview/' + path, ROOT / 'index.html')
 catalog = object_literal(ROOT / 'portfolio-demos/gallery/products.js')
 for product in catalog.values():
     for field in ['image', 'icon', 'demo', 'href']:

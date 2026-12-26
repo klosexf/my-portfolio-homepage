@@ -1,5 +1,5 @@
 import { gsap } from 'gsap'
-import letter from '../art/letter.m4a'
+import { assetURL } from './assets.js'
 import levels from './letter-levels.json'
 import { plan, subject, topics, leaves, centres } from './plan.js'
 import { sweep, transitionProgress } from './movement.js'
@@ -38,8 +38,12 @@ function reading(canMove) {
  <div class="read-bar"><button class="listen"><svg><use href="#play"/></svg></button>
  <div class="song"><strong>Readless</strong><div class="bars" aria-hidden="true">${Array.from({ length: 60 }, (_, i) => '<i style="height:' + meter[i] + '%"></i>').join('')}</div></div>
  <span class="stamp-time"></span><button class="speed" aria-label="切换朗读速度">1×</button></div>`
-  const audio = new Audio('data:audio/mp4;base64,' + letter)
-  audio.preload = 'auto'
+  const audio = new Audio()
+  function prepareAudio() {
+    if (audio.src) return
+    audio.preload = 'auto'
+    audio.src = window.atelierFiles?.letter || assetURL('letter')
+  }
   const play = page.querySelector('.listen'),
     rate = page.querySelector('.speed')
   const sentences = [...page.querySelectorAll('[data-line]')]
@@ -76,6 +80,7 @@ function reading(canMove) {
   }
   function listen(from, at) {
     if (muted) return
+    prepareAudio()
     if (owner === from && !audio.paused && at == null) {
       pause()
       return
@@ -111,6 +116,7 @@ function reading(canMove) {
     if (document.hidden) pause()
   })
   return {
+    prepareAudio,
     meter: Float32Array.from(meter, (height) => height / 100),
     get listening() {
       return !audio.paused && owner === 'seal'
@@ -315,6 +321,7 @@ export function finalChapters(canMove) {
     sketch,
     glass,
     night,
+    prepareAudio: reader.prepareAudio,
     meter: reader.meter,
     get listening() {
       return reader.listening

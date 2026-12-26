@@ -3422,3 +3422,18 @@ body:not(.rendering) .survey {display:none}
   .mast .work-title { gap: .4em; letter-spacing: .025em }
   .work-title span::before { margin-right: .4em }
 }
+
+/* A long jump can cross several rooms before the background queue reaches them. */
+#preparing {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: max(28px, 12svh);
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  border-radius: 20px;
+  color: var(--ivory);
+  background: #201d19db;
+  font-size: 13px;
+  letter-spacing: .06em;
+}

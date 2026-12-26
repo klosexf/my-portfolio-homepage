@@ -5,7 +5,7 @@ import { printGallery } from './print-gallery.js'
 
 // A common lens and a single transparent plate, borrowed only inside
 // the three transitions where the instrument pass would otherwise be idle.
-export function matinee(renderer, panels, u, foreground, galleryImages) {
+export function matinee(renderer, panels, u, foreground) {
   const camera = new T.PerspectiveCamera((Math.atan(0.5) * 360) / Math.PI, 1, 0.035, 18)
   camera.position.z = 1
   const setups = new Map()
@@ -15,10 +15,7 @@ export function matinee(renderer, panels, u, foreground, galleryImages) {
     renderer.compile(scene, camera)
     setups.set(slot, { scene, place })
   }
-  install(0, (scene) => printGallery(scene, galleryImages, u))
-  install(4, compileTask)
-  install(6, escapement)
-  return (slot, p, point) => {
+  function develop(slot, p, point) {
     const setup = setups.get(slot)
     if (!setup || u.study.value >= 1) return
     camera.aspect = u.aspect.value
@@ -29,4 +26,11 @@ export function matinee(renderer, panels, u, foreground, galleryImages) {
     renderer.render(setup.scene, camera)
     renderer.setClearColor(0, 1)
   }
+  develop.prepare = (slot, layers) => {
+    if (setups.has(slot)) return
+    if (slot === 0) install(0, (scene) => printGallery(scene, layers, u))
+    if (slot === 4) install(4, compileTask)
+    if (slot === 6) install(6, escapement)
+  }
+  return develop
 }

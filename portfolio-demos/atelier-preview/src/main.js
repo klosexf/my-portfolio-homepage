@@ -7,6 +7,8 @@ import { installPerformances } from './performances.js'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { makeExhibition } from './atelier.js'
+import { createQueue } from './loading.js'
+import { reveal } from './assets.js'
 
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)]
@@ -62,12 +64,35 @@ const travel = new Lenis({
 let blocked = false,
   rendering,
   focusIndex = -1,
-  progress = 0,
+  progress = first,
   active = -2,
   dirty = true,
   clock = 0,
   quality = 1
 let smoothTarget = null
+let queue, pendingTarget = null
+const notice = $('#preparing')
+let noticeTimer = 0
+function preparing(waiting, requested = progress) {
+  if (!waiting) {
+    if (!noticeTimer) return
+    clearTimeout(noticeTimer)
+    noticeTimer = 0
+    notice.hidden = true
+    return
+  } else if (!noticeTimer) {
+    noticeTimer = setTimeout(() => { notice.hidden = false }, 350)
+  }
+  if (!notice.hidden) {
+    const failed = pendingTarget === null
+      ? queue.hasFailure(requested)
+      : queue.hasFailure(progress, pendingTarget)
+    const label = failed ? '画面加载失败，点此重试' : '正在准备画面…'
+    if (notice.disabled !== !failed) notice.disabled = !failed
+    if (notice.textContent !== label) notice.textContent = label
+  }
+}
+notice.onclick = () => queue.retry()
 const getLimit = () => Math.max(document.documentElement.scrollHeight - innerHeight, 1)
 let frameLimit = getLimit()
 let frameY = scrollY
@@ -138,6 +163,8 @@ panels.connect(
     performances.block(lock)
     blocked = lock
     if (lock) {
+      pendingTarget = null
+      preparing(false)
       smoothTarget = null
       travel.stop()
       document.documentElement.style.overflow = 'hidden'
@@ -151,7 +178,15 @@ panels.connect(
 )
 function go(index) {
   if (blocked) return
-  smoothTarget = Math.min(last, Math.max(first, index))
+  const destination = Math.min(last, Math.max(first, index))
+  if (!queue.check(progress, destination)) {
+    pendingTarget = destination
+    preparing(true)
+    return
+  }
+  pendingTarget = null
+  preparing(false)
+  smoothTarget = destination
   const y = scrollPosition(smoothTarget)
   if (y === scrollY && !travel.isScrolling) {
     smoothTarget = null
@@ -191,7 +226,7 @@ discover.onclick = advance
 hotspot.onclick = () => go(active + 1)
 window.addEventListener('keydown', (e) => {
   if (blocked || e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement) return
-  const cursor = smoothTarget ?? active
+  const cursor = pendingTarget ?? smoothTarget ?? active
   const destinations = {
     ArrowRight: cursor + 1,
     ArrowLeft: cursor - 1,
@@ -210,7 +245,12 @@ window.addEventListener('keydown', (e) => {
 for (const type of ['wheel', 'touchstart', 'pointerdown']) {
   window.addEventListener(
     type,
-    () => {
+    (event) => {
+      if (event.target === notice) return
+      if (pendingTarget !== null) {
+        pendingTarget = null
+        preparing(false)
+      }
       if (smoothTarget !== null) {
         travel.scrollTo(scrollY, { immediate: true, force: true })
         smoothTarget = null
@@ -505,26 +545,42 @@ function resize() {
 window.addEventListener('resize', resize)
 reduced.addEventListener('change', () => {
   travel.options.smoothWheel = canMove()
+  if (reduced.matches) {
+    for (const img of backdrops)
+      if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src
+  }
   performances.refresh()
   dirty = true
 })
 canvas.addEventListener('webglcontextlost', (e) => {
   e.preventDefault()
   rendering = null
+  for (const img of backdrops) if (img.dataset.src) img.src = img.dataset.src
   document.body.classList.remove('rendering')
   dirty = true
 })
 canvas.addEventListener('webglcontextrestored', loadArt)
-async function loadArt() {
-  try {
-    // Only the renderer needs the hidden textures. Its detached image copies
-    // must load eagerly for decode() to resolve without a viewport.
-    for (const image of all('#print-atlases img, .stage img[loading="lazy"]')) image.loading = 'eager'
-    rendering = await makeExhibition(canvas, backdrops, performances.ending)
-    if (rendering) dirty = true
-  } catch (error) {
+function loadArt() {
+  queue?.dispose()
+  const opening = makeExhibition(canvas, backdrops, performances.ending).catch(error => {
     console.warn('Static exhibition active', error)
-  }
+    return null
+  })
+  const stream = createQueue(last, async i => {
+    const art = opening.then(async renderer => {
+      if (queue !== stream) return
+      if (renderer) await renderer.prepare(i)
+      if (!renderer || reduced.matches) await reveal(backdrops[i])
+    })
+    await Promise.all([art, performances.prepare(i)])
+  }, () => { dirty = true })
+  queue = stream
+  stream.check(0)
+  opening.then(renderer => {
+    if (queue !== stream) return
+    rendering = renderer
+    dirty = true
+  })
 }
 const start = performance.now()
 let lastTime = 0,
@@ -534,7 +590,14 @@ function tick(now) {
   requestAnimationFrame(tick)
   travel.raf(now)
   if (blocked || document.hidden) return
-  const p = playhead()
+  if (pendingTarget !== null && queue.check(progress, pendingTarget)) go(pendingTarget)
+  const requested = playhead()
+  const available = queue.check(requested)
+  preparing(pendingTarget !== null || (!available && requested !== first), requested)
+  // Restoring a lost WebGL context also invalidates the last visible panel.
+  if (!available && !queue.check(progress)) return
+  const p = available ? requested : progress
+  if (available) queue.anticipate(p)
   const changed = progress !== p
   // At rest, keep the breathing and the wrists alive at 30 fps.
   if (!dirty && !changed && (!rendering || reduced.matches || now - lastTime < 31)) return
@@ -628,6 +691,7 @@ function showLinkedScene() {
   ].indexOf(liveSite ? '#uipicks' : location.hash.toLowerCase())
   if (chapter < 0) return
   if ($('#drawer').open && !liveSite) $('#drawer').close()
+  pendingTarget = null
   smoothTarget = null
   frameLimit = getLimit()
   frameY = scrollPosition(chapter + first)
@@ -638,9 +702,9 @@ function showLinkedScene() {
 window.addEventListener('hashchange', showLinkedScene)
 const pending = takeSelection()
 if (!$('#drawer').open && pending === null) showLinkedScene()
-layout(playhead())
-requestAnimationFrame(tick)
 loadArt()
+layout(first)
+requestAnimationFrame(tick)
 if (pending !== null) go(pending)
 else if (canMove() && scrollY < 10 && !blocked) {
   const intro = gsap.timeline({ delay: 0.06, defaults: { ease: 'power3.out' } })

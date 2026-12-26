@@ -1,3 +1,4 @@
+import { painting } from './assets.js'
 import { newPortrait, portraitHeight } from './last-portraits.js'
 import { matinee } from './matinee.js'
 import miniatures from './matinee.glsl'
@@ -72,26 +73,10 @@ export async function makeExhibition(canvas, images, ending) {
     (location.protocol === 'file:' && !images[0].src.startsWith('data:'))
   )
     return null
-  // Three r170 chooses mip levels using img.width, but allocates texture
-  // storage with naturalWidth. Isolate the sources from CSS sizing so a
-  // 1672px plate still uploads correctly on a 2560px or Retina viewport.
-  const prints = [...document.querySelectorAll('#print-atlases img')]
-  const plates = [...images, ...document.querySelectorAll('.front-art img[data-plate]'), ...prints]
-  const sources = await Promise.all(
-    plates.map(async (img) => {
-      const source = img.cloneNode(false)
-      await source.decode()
-      return source
-    }),
-  )
-  const coverImages = sources.slice(images.length, -prints.length)
-  const galleryImages = sources.slice(-prints.length)
-  const [lining, loggia, brocade] = await Promise.all(
-    ['lining', 'loggia', 'brocade'].map(async (id) => {
-      const source = document.getElementById(id).cloneNode(false)
-      await source.decode()
-      return source
-    }),
+  // The opening samples only the first portrait and the three cover plates.
+  // Decode their original, full resolution images before starting WebGL.
+  const [heroImage, ...coverImages] = await Promise.all(
+    [images[0], ...document.querySelectorAll('.front-art img[data-plate]')].map(painting),
   )
   const context = canvas.getContext('webgl2', {
     antialias: false,
@@ -100,17 +85,10 @@ export async function makeExhibition(canvas, images, ending) {
   })
   if (!context) return null
   const renderer = new T.WebGLRenderer({ canvas, context, antialias: false, alpha: false })
-  const panels = sources
-    .slice(0, images.length)
-    .map((img, i) =>
-      i === 8 || i === 10
-        ? newPortrait(img, i, i === 8 ? loggia : brocade)
-        : i === 6
-          ? makeKeepers(img, lining)
-          : i % 2
-            ? createDesk(img, (i - 1) / 2)
-            : createTableau(img, i / 2),
-    )
+  // Sparse slots keep the original scene numbers, including when the
+  // visitor opens a deep link or changes direction mid-download.
+  const panels = new Array(images.length)
+  panels[0] = createTableau(heroImage, 0)
   const outgoing = new T.WebGLRenderTarget(1, 1, {
       samples: devicePixelRatio < 1.3 && innerWidth <= 1750 ? 2 : 0,
     }),
@@ -147,7 +125,7 @@ export async function makeExhibition(canvas, images, ending) {
     clock31: { value: 0 },
     hearing: { value: 0 },
     daylight: { value: 0 },
-    skyPlate: { value: panels[8].relief.material.map },
+    skyPlate: { value: null },
     horizon: { value: new T.Vector2() },
     passage: { value: new T.Vector4() },
     playback: { value: new T.Vector4() },
@@ -210,7 +188,7 @@ export async function makeExhibition(canvas, images, ending) {
   })
   stage.add(new T.Mesh(new T.PlaneGeometry(2, 2), shader))
   const lagoon = makeLagoon(u, renderer)
-  const develop = matinee(renderer,panels,u,foreground,galleryImages)
+  const develop = matinee(renderer, panels, u, foreground)
   const glints = spindrift(stage, u, hashSeed())
   renderer.compile(glints, flat, stage)
   const waveOrigin = new T.Vector2()
@@ -222,6 +200,34 @@ export async function makeExhibition(canvas, images, ending) {
     viewportWidth,
     viewportHeight,
     portraitCrop = 1
+  let panelCrop = 1
+  function fitPanel(panel, i) {
+    const aspect = u.aspect.value
+    panel.layOut(aspect / (i % 2 ? 1 : i >= 8 ? portraitHeight(i, aspect) : panelCrop))
+  }
+
+  // Install each transition with its destination. Building the scroll path
+  // first lets a turn run without any asynchronous work inside render().
+  async function prepare(i) {
+    if (panels[i]) return
+    const extra = { 6: 'lining', 8: 'loggia', 10: 'brocade' }[i]
+    const sources = [images[i]]
+    if (extra) sources.push(document.getElementById(extra))
+    if (i === 1) sources.push(...document.querySelectorAll('#print-atlases img'))
+    const [img, ...layers] = await Promise.all(sources.map(painting))
+    const panel = i === 8 || i === 10
+      ? newPortrait(img, i, layers[0])
+      : i === 6
+        ? makeKeepers(img, layers[0])
+        : i % 2
+          ? createDesk(img, (i - 1) / 2)
+          : createTableau(img, i / 2)
+    fitPanel(panel, i)
+    if (i === 8) u.skyPlate.value = panel.relief.material.map
+    develop.prepare(i - 1, layers)
+    panels[i] = panel
+  }
+
   function fit(scale = 1) {
     const width = canvas.clientWidth,
       height = canvas.clientHeight
@@ -237,12 +243,10 @@ export async function makeExhibition(canvas, images, ending) {
     sun.fit(w, h)
     u.aspect.value = width / height
     u.pixel.value.set(1 / w, 1 / h)
-    const crop = document.querySelector('.pictures').clientHeight / height
-    portraitCrop = Math.min(1, crop)
+    panelCrop = document.querySelector('.pictures').clientHeight / height
+    portraitCrop = Math.min(1, panelCrop)
     cover.fit(width, height, portraitCrop)
-    panels.forEach((panel, i) =>
-      panel.layOut(width / height / (i % 2 ? 1 : i >= 8 ? portraitHeight(i, width / height) : crop)),
-    )
+    panels.forEach(fitPanel)
     // The outgoing page can have a temporary retreat transform at resize.
     // Always measure the receiver in its untransformed landing pose.
     const page = readerPage
@@ -485,5 +489,5 @@ export async function makeExhibition(canvas, images, ending) {
     return point
   }
   fit()
-  return { render, fit }
+  return { render, fit, prepare }
 }

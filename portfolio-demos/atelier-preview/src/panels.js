@@ -13,7 +13,7 @@ export function installPanels(catalog) {
     copy = $('.demo-copy'),
     still = $('.still')
   const preview = $('#picks-preview').content.querySelector('.picks-viewport img')
-  const home = new URL(preview.getAttribute('src'), document.baseURI).href
+  const home = new URL(preview.dataset.src, document.baseURI).href
   const pages = { demo: '作品演示', about: '关于我', index: '快速体验' }
   let page = '',
     selected = 0,
@@ -172,7 +172,6 @@ export function installPanels(catalog) {
   // The ticket is separate from the work directory. Reuse its scroll
   // lock so wheel input and page keys cannot move the painting behind it.
   const pass = $('#admission')
-  $('.ticket-velvet').src = $('.tables img:last-child').src
   let locked = false
   function releaseTicket() {
     if (!locked || pass.open) return
@@ -186,6 +185,7 @@ export function installPanels(catalog) {
   }
   function showTicket() {
     if (pass.open || dialog.open) return
+    $('.ticket-velvet').src = $('.tables img:last-child').dataset.src
     pass.showModal()
     locked = true
     onOpen(true)

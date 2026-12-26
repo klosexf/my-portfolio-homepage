@@ -1,9 +1,7 @@
 import { clipboard, todo, manuscript } from './story.js'
 import { finalChapters } from './final-chapters.js'
 import { installPicks } from './picks.js'
-import repaste from '../../embed-repaste.html'
-import timeglow from '../../../products/timeglow/demo.html'
-import widget from '../../embed-wtd.html'
+import { readDemo, reveal } from './assets.js'
 
 // This local clock runs inside the isolated demo document. The gallery originals
 // also use rAF and WAAPI, so pausing CSS alone would advance their stories.
@@ -79,11 +77,11 @@ function compose(html, styles) {
     .replaceAll('if (FINE) searchInput.focus({ preventScroll: true });', '')
     .replace('</head>', () => '<style>' + styles + '</style>' + base + '</head>')
 }
-const playerSources = {
-  timeglow: compose(timeglow, '.demo-canvas .demo-desktop .demo-cursor{display:none!important}')
+const formatDemo = {
+  timeglow: (timeglow) => compose(timeglow, '.demo-canvas .demo-desktop .demo-cursor{display:none!important}')
     .replace('data-demo data-laptop-demo', 'data-demo data-laptop-demo data-manual')
     .replace('</body>', () => '<script>(' + connectClock.toString() + ')()</script></body>'),
-  repaste: compose(
+  repaste: (repaste) => compose(
     clipboard(repaste),
     `
     .screen{cursor:default}
@@ -105,7 +103,7 @@ const playerSources = {
   ),
   // The outer plate already animates the window in. A second fade would
   // show an empty desk until after the transition finished.
-  task: compose(
+  task: (widget) => compose(
     todo(widget),
     `
     .wg-wrap{opacity:1;transform:none}
@@ -195,6 +193,21 @@ export function installPerformances(catalog, open, canMove) {
     blocked = false,
     exposed = false,
     manual = false
+  const playerSources = {}
+  async function prepare(scene) {
+    if (scene === 1) {
+      const photos = document.querySelectorAll('.picks-viewport picture, .flying-print picture')
+      await Promise.all([...photos].map(async picture => {
+        const source = picture.querySelector('source')
+        source.srcset = source.dataset.srcset
+        await reveal(picture.querySelector('img'))
+      }))
+    }
+    if (scene === 8 || scene === 9) ending.prepareAudio()
+    const key = { 3: 'repaste', 5: 'task', 7: 'timeglow' }[scene]
+    if (!key || playerSources[key]) return
+    playerSources[key] = formatDemo[key](await readDemo(key))
+  }
   const buttons = []
   const steps = []
   window.addEventListener('message', e => {
@@ -247,6 +260,8 @@ export function installPerformances(catalog, open, canMove) {
     current = -1
   }
   function show(i, user = false) {
+    let source = playerSources[i === 2 ? 'task' : plates[i].key]
+    if (!source) return
     remove()
     current = i
     manual = user
@@ -258,7 +273,6 @@ export function installPerformances(catalog, open, canMove) {
     frame.setAttribute('sandbox', 'allow-scripts')
     frame.setAttribute('scrolling', 'no')
     task.hidden = true
-    let source = playerSources[i === 2 ? 'task' : info.key]
     if (user && !canMove())
       source = source.replace(
         /(?:window\.)?matchMedia\(["']\(prefers-reduced-motion: reduce\)["']\).matches/g,
@@ -366,6 +380,7 @@ export function installPerformances(catalog, open, canMove) {
   const ending=finalChapters(canMove)
   return {
     ending,
+    prepare,
     placePrint(p) {
       picks.placePrint(p)
     },

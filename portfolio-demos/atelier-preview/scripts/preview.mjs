@@ -12,6 +12,14 @@ const data = (path) =>
 const dir = pathToFileURL(process.cwd() + '/').href
 const inline = (path) => '<script>' + text(path).replace(/<\/script/gi, '<\\/script') + '</script>'
 const css = text('style.css').replace(/art\/[a-z0-9._-]+\.(woff2|svg)/gi, data)
+// A stand-alone file cannot fetch adjacent documents under file://.
+const offline = {
+  repaste: text('../embed-repaste.html'),
+  task: text('../embed-wtd.html'),
+  timeglow: text('timeglow-demo.html'),
+  letter: 'data:audio/mp4;base64,' + readFileSync('art/letter.m4a').toString('base64'),
+}
+const files = '<script>window.atelierFiles=' + JSON.stringify(offline).replace(/</g, '\\u003c') + '</script>'
 const html = text('index.html')
   .replace('<html ', '<html data-source="' + dir + '" ')
   .replace(/<link rel="preload"[^>]+>/g, '')
@@ -19,6 +27,6 @@ const html = text('index.html')
   .replace(/<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">/, () => '<style>' + css + '</style>')
   .replace(/art\/[a-z]+\.(jpg|svg)/g, data)
   .replace(/href="(\.\.\/\.\.\/[^"]+)"/g, (_, relative) => 'href="' + new URL(relative, dir).href + '"')
-  .replace('</body>', () => inline('../gallery/products.js') + inline('navigation.js') + inline('atelier.js') + '</body>')
+  .replace('</body>', () => files + inline('../gallery/products.js') + inline('navigation.js') + inline('atelier.js') + '</body>')
 writeFileSync(file, html, { flag: 'wx' })
 console.log(resolve(file))

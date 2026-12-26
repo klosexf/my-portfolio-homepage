@@ -70,7 +70,7 @@ def publish(destination):
         'portfolio-demos/uipicks-animation/*.css', 'portfolio-demos/uipicks-animation/*.js',
         'portfolio-demos/uipicks-animation/assets/*',
         f'{ATELIER}/atelier.js', f'{ATELIER}/atelier.js.LEGAL.txt',
-        f'{ATELIER}/style.css', f'{ATELIER}/art/*',
+        f'{ATELIER}/style.css', f'{ATELIER}/art/*', f'{ATELIER}/timeglow-demo.html',
     ]
     destination.mkdir(parents=True, exist_ok=False)
     for pattern in patterns:

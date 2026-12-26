@@ -1,5 +1,6 @@
 import { build } from 'esbuild'
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 
 // The exhibition's offline copy and the product site run the same demo.
@@ -62,26 +63,30 @@ function timeglow(path) {
   )
 }
 
+// Keep the existing self-contained Timeglow document, but fetch it when its
+// chapter approaches. Version each independently of the rest of the site.
+writeFileSync('timeglow-demo.html', timeglow('../../products/timeglow/demo.html'))
+const assets = {
+  repaste: '../embed-repaste.html',
+  task: '../embed-wtd.html',
+  timeglow: 'timeglow-demo.html',
+  letter: 'art/letter.m4a',
+}
+for (const [key, file] of Object.entries(assets)) {
+  const digest = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10)
+  assets[key] = file + '?v=' + digest
+}
+
 await build({
   entryPoints: ['src/main.js'],
   bundle: true,
-  loader: { '.m4a': 'base64', '.bin': 'binary', '.html': 'text', '.glsl': 'text' },
+  loader: { '.bin': 'binary', '.glsl': 'text' },
   outfile: 'atelier.js',
   target: 'es2020',
   minify: true,
   format: 'iife',
   legalComments: 'linked',
-  plugins: [
-    {
-      name: 'timeglow',
-      setup(b) {
-        b.onLoad({ filter: /timeglow\/demo\.html$/ }, ({ path }) => ({
-          contents: timeglow(path),
-          loader: 'text',
-        }))
-      },
-    },
-  ],
+  define: { ATELIER_ASSETS: JSON.stringify(assets) },
 })
 
 await build({
